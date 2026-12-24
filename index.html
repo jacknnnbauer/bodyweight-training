@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原地练 · 3D 徒手训练指南</title>
+<meta name="description" content="不用器械、一块垫子的空间就能练。57 个徒手动作由可旋转的 3D 人物示范，含俯卧撑、深蹲、引体、举腿、桥、倒立撑六个从易到难的进阶系列，附每周计划、训练清单和计时器。">
+<meta name="theme-color" content="#e2432a">
+<meta property="og:title" content="原地练 · 3D 徒手训练指南">
+<meta property="og:description" content="不用器械、一块垫子的空间就能练。57 个徒手动作由可旋转的 3D 人物示范，含俯卧撑、深蹲、引体、举腿、桥、倒立撑六个从易到难的进阶系列，附每周计划、训练清单和计时器。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e2432a'/%3E%3Ccircle cx='32' cy='15' r='7' fill='%23fff'/%3E%3Cpath d='M32 23v18M32 41l-10 15M32 41l10 15M18 30l14-4 14 4' stroke='%23fff' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<meta name="claude:search" content="原地练：一个公开的中文居家徒手健身教学网站，用可以旋转、缩放的 3D 人物示范 57 个不用器械的动作，画出运动轨迹，标出肩胛骨和斜方肌并能切换耸肩错误示范。包括胸、背、核心（平板支撑、侧平板、死虫、卷腹、空心支撑、坐姿跨瓶、登山跑）、腿基础动作和俯卧撑、深蹲、引体、举腿、桥、倒立撑六个循序渐进的进阶系列，每级有要领、常见错误和升级标准，附热身、拉伸、每周计划、训练清单、计时器和安全提示。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#18181b,#f1efec);--mut:light-dark(#5a5a62,#aaa7a2);--red:light-dark(#e2432a,#ff6a4d);--pan:light-dark(#f4f2ef,#1f1f23);--line:light-dark(#dcd8d3,#33333a);--dk:#1c1c21}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.12;margin:0}
+h1{font-size:clamp(34px,6vw,50px);font-weight:900}
+h2{font-size:clamp(28px,4.5vw,40px);font-weight:900}
+h3{font-size:20px;font-weight:800}
+p{margin:.4em 0}
+.top{background:#e2432a;color:#fff;padding-block:clamp(20px,3vw,36px)}
+.top p{font-size:17px;max-width:40em}
+.stage{background:var(--dk);color:#f1efec;padding-top:16px}
+.picks{display:grid;gap:8px;margin-bottom:14px}
+.picks div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.picks b{width:2.2em;color:#ff8a70;font-size:15px}
+.pk{min-height:40px;border-radius:999px;border:1px solid #3a3a42;background:#26262c;color:#f1efec;padding:0 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.pk[aria-pressed=true]{background:#e2432a;border-color:#e2432a;color:#fff}
+.sg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.sg{grid-template-columns:1fr}}
+.view{position:relative;border-radius:16px;overflow:hidden;background:#24242a;height:clamp(340px,58vh,600px)}
+.view canvas{display:block;width:100%;height:100%;touch-action:none}
+.lbl{position:absolute;left:16px;top:10px;font-size:56px;font-weight:900;color:#ff6a4d;pointer-events:none;line-height:1}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#bdbab5}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.ctl button{min-height:44px;border-radius:10px;border:1px solid #3a3a42;background:#26262c;color:#f1efec;padding:0 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#f1efec;color:#18181b}
+.ctl .go{background:#e2432a;border-color:#e2432a;min-width:84px}
+.ctl small{color:#a7a5a1;font-size:13px;margin-left:4px}
+.det h2{font-size:clamp(28px,4vw,38px)}
+.det .tg{color:#bdbab5;margin:6px 0 12px}
+.det ol{padding-left:1.3em;margin:0 0 10px}
+.det li{margin:4px 0}
+.det h4{font-size:15px;margin:14px 0 4px;color:#ff8a70}
+.det ul{padding-left:1.2em;margin:0}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.lv div{border:1px solid #3a3a42;border-radius:10px;padding:8px 10px;font-size:15px}
+.lv b{display:block;font-size:13px;color:#a7a5a1}
+.lv div+div b{color:#ff8a70}
+.need{display:inline-block;background:#e2432a;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:5px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;white-space:nowrap;padding:6px max(5vw,12px);scrollbar-width:none}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--pan)}
+.tools{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:820px){.tools{grid-template-columns:1fr}}
+.box{background:var(--pan);border-radius:16px;padding:18px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 6px}
+.week div{border-radius:8px;padding:8px 2px;text-align:center;font-size:13px;background:var(--bg)}
+.week b{display:block;font-size:20px;line-height:1.2}
+.week .on{background:var(--red);color:#fff}
+.days{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:560px){.days{grid-template-columns:1fr}}
+.days h3{margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--red);margin:2px 0 0;flex:none}
+.chk a{color:var(--ink);font-weight:700}
+.chk span{color:var(--mut);font-size:14px;display:block}
+.chk.done a{text-decoration:line-through;color:var(--mut)}
+button,input[type=number]{font:inherit}
+.box button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ff6a4d;outline-offset:2px}
+.box button.go{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.tm{font-size:clamp(64px,16vw,96px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-align:center;margin:8px 0 4px}
+.ph{text-align:center;font-weight:700;min-height:1.6em}
+.ph.w{color:var(--red)}
+.pb{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;margin:10px 0 14px}
+.pb i{display:block;height:100%;width:0;background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row.c{justify-content:center}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ins label{font-size:13px;color:var(--mut)}
+.ins input{display:block;width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-top:2px}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:560px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prog div{background:var(--bg);border-radius:10px;padding:10px;font-size:15px}
+.prog b{display:block;color:var(--red);font-size:14px}
+.steps{display:grid;gap:8px;margin-top:16px}
+.st{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.st b{font-size:17px}
+.st .bar{height:8px;border-radius:4px;background:var(--red);opacity:.85}
+.st .bt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);white-space:nowrap}
+.st .bt div{flex:none}
+.st p{grid-column:1/-1;margin:0;font-size:15px}
+@media(min-width:760px){.st{grid-template-columns:10em 14em minmax(0,1fr)}.st p{grid-column:auto}}
+.lads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:760px){.lads{grid-template-columns:1fr}}
+.lad{display:grid;gap:6px;margin-top:8px}
+.lad div{background:var(--pan);border-radius:6px;padding:7px 10px;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lad div:last-child{background:var(--red);color:#fff}
+.lad small{font-weight:400;opacity:.8}
+.strip{margin:-4px 0 14px;padding:10px 12px;border-radius:12px;background:#26262c}
+.strip p{margin:0 0 8px;color:#bdbab5;font-size:14px}
+.strip div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.sp{flex:none;min-height:40px;border-radius:10px;border:1px solid #3a3a42;background:#1c1c21;color:#f1efec;padding:0 12px 0 6px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.sp i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#3a3a42;font-size:13px}
+.sp[aria-pressed=true]{border-color:#e2432a;background:#3a211c}.sp[aria-pressed=true] i{background:#e2432a}
+.pk.fm{border-style:dashed}
+.phase{position:absolute;left:12px;bottom:10px;background:rgba(20,20,24,.72);color:#f1efec;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:700;pointer-events:none}
+.warn{position:absolute;right:12px;top:12px;background:#ff3b30;color:#fff;border-radius:8px;padding:4px 10px;font-size:15px;font-weight:800;pointer-events:none}
+.warn[hidden]{display:none}
+.scue{margin:0 0 12px;border-left:4px solid #2fb5a8;padding:6px 10px;background:#1f2f2e;border-radius:0 8px 8px 0;font-size:15px}
+.scue b{display:block;font-size:13px;color:#6ee7b7}
+.ctl button#shw[aria-pressed=true]{background:#ff3b30;color:#fff;border-color:#ff3b30}
+.lvl{color:#ff8a70;font-weight:700;margin:6px 0 0}
+.upg{margin-top:14px;border-left:4px solid #e2432a;padding:6px 10px;background:#26262c;border-radius:0 8px 8px 0;font-size:15px}
+.upg b{display:block;font-size:13px;color:#ff8a70}
+.nx{display:block;margin-top:4px;min-height:36px;border-radius:8px;border:1px solid #3a3a42;background:#1c1c21;color:#f1efec;font:inherit;font-size:14px;font-weight:700;padding:0 10px;cursor:pointer;text-align:left}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:900px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.series{grid-template-columns:1fr}}
+.sr{background:var(--pan);border-radius:14px;padding:14px 16px}
+.sr ol{margin:8px 0 0;padding-left:1.5em}
+.sr li{margin:6px 0}
+.sr a{color:var(--ink);font-weight:700}
+.sr small{display:block;color:var(--mut);font-size:13px}
+.sr .nd{font-size:12px;color:#fff;background:var(--red);border-radius:5px;padding:0 6px;font-weight:700}
+.safe{background:var(--dk);color:#f1efec}
+.safe ul{padding-left:1.2em;max-width:52em}
+.safe li{margin:6px 0}
+.safe b{color:#ff8a70}
+.note{color:var(--mut);font-size:14px}
+
+/* layout v2 */
+:root{--navh:48px}
+html{scroll-padding-top:calc(var(--navh) + 8px)}
+.top{padding-block:clamp(18px,3vw,32px)}
+.top h1{font-size:clamp(30px,6vw,46px)}
+.top p{font-size:16px;margin:.5em 0 0}
+.scroll{padding:4px max(4vw,10px);height:var(--navh);align-items:center}
+.scroll a{padding:8px 12px;font-size:15px}
+.stage{background:var(--dk);color:#f1efec;padding:12px max(4vw,12px) 28px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:#26262c;border-radius:12px;padding:4px;max-width:560px}
+.tabs button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#bdbab5;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:#e2432a;color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 2px;scroll-behavior:smooth}
+.chips::-webkit-scrollbar,.strip div::-webkit-scrollbar,.ctl::-webkit-scrollbar{display:none}
+.pk{flex:none;min-height:38px;padding:0 14px;font-size:15px}
+@media(min-width:861px){.chips{flex-wrap:wrap}}
+.strip{margin:8px 0 0;padding:8px 10px;border-radius:12px;background:#26262c}
+.strip p{font-size:13px;margin:0 0 6px}
+.sg{margin-top:12px;gap:16px}
+.pin{position:sticky;top:var(--navh);z-index:3;background:var(--dk);padding-bottom:6px}
+.view{height:clamp(320px,62vh,620px);border-radius:14px}
+@media(max-width:860px){.view{height:clamp(240px,42vh,420px)}.pin{margin-inline:calc(-1 * max(4vw,12px));padding-inline:max(4vw,12px);padding-top:6px;box-shadow:0 8px 12px -10px rgba(0,0,0,.6)}}
+.vw{position:absolute;right:8px;bottom:8px;display:flex;gap:2px;background:rgba(20,20,24,.72);border-radius:9px;padding:3px}
+.vw button{min-width:36px;min-height:34px;border:0;border-radius:7px;background:transparent;color:#d8d5d0;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.vw button[aria-pressed=true]{background:#f1efec;color:#18181b}
+.warn{left:50%;right:auto;transform:translateX(-50%)}
+.lbl{font-size:48px}
+.ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px;gap:6px}
+.ctl button{flex:none;min-height:40px;font-size:14px;padding:0 12px;border-radius:999px}
+.ctl .go{min-width:72px}
+.dcol{min-width:0}
+.det{background:#24242a;border-radius:14px;padding:16px}
+.det h2{font-size:clamp(24px,4vw,32px)}
+.det .tg{font-size:15px;margin:6px 0 12px}
+.det h4{margin:16px 0 6px}
+.det ol li{margin:8px 0;line-height:1.65}
+.det ul li{margin:4px 0}
+.lv{gap:8px}
+.lv div{background:#1c1c21}
+.nx{width:100%}
+.legend{margin:10px 2px 0;font-size:13px;color:#a7a5a1;line-height:1.6}
+.legend b{color:#d8d5d0;margin-right:6px}
+@media(max-width:560px){.band{padding-block:24px}.box{padding:14px}.det{padding:14px}}
+
+/* public polish */
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:#fff;color:#18181b;padding:8px 12px;border-radius:8px;font-weight:700}
+.skip:focus{left:8px}
+.hero{padding-block:clamp(8px,3vw,28px)}
+.top .brand,.foot .brand{display:inline-block;font-weight:900;letter-spacing:.08em;font-size:15px;margin:0 0 10px;padding:3px 10px;border:2px solid currentColor;border-radius:8px}
+.top h1{font-size:clamp(30px,6.2vw,56px);line-height:1.12;max-width:14em}
+.top .lead{font-size:clamp(16px,2.2vw,19px);max-width:34em;margin:14px 0 0;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:800;font-size:16px}
+.btn.pri{background:#fff;color:#c8331c}
+.btn:focus-visible{outline:3px solid #18181b;outline-offset:2px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:22px 0 0;font-size:15px}
+.facts b{font-size:26px;font-weight:900;margin-right:4px}
+.logo{font-weight:900!important;color:var(--red)!important}
+.foot{background:var(--pan);color:var(--ink);font-size:15px}
+.foot p{max-width:46em}
+.foot .brand{color:var(--red)}
+.vfb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#d8d5d0;font-size:15px;line-height:1.7}
+.vfb button{margin-top:10px;min-height:42px;border-radius:999px;border:1px solid #3a3a42;background:#2c2c33;color:#f1efec;font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+.wx{display:inline-flex;align-items:center;gap:8px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:800;padding:0 14px 0 6px;cursor:pointer;justify-self:start}
+.wx span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:11px}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#stage">跳到 3D 示范</a>
+<header class="band top">
+ <div class="wrap hero">
+  <p class="brand">原地练</p>
+  <h1>一块垫子的空间，<br>跟着 3D 人物练全身</h1>
+  <p class="lead">不用器械，不用去健身房。每个动作都有可以转着看的 3D 示范、要领和常见错误，从最容易的一级开始，一步一步往上练。</p>
+  <div class="cta"><a class="btn pri" href="#stage">开始看动作</a><a class="btn" href="#plan">看每周计划</a></div>
+  <ul class="facts"><li><b>57</b>个动作</li><li><b>6</b>个进阶系列</li><li><b>3</b>次 / 周</li><li><b>40</b>分钟 / 次</li></ul>
+ </div>
+</header>
+
+<nav aria-label="页面目录"><div class="scroll">
+ <a class="logo" href="#top">原地练</a><a href="#stage">3D 示范</a><a href="#plan">计划和计时</a><a href="#ladder">进阶系列</a><a href="#warm">热身</a><a href="#cool">放松</a><a href="#safe">安全</a>
+</div></nav>
+
+<section class="stage" id="stage">
+ <div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="动作分类"></div>
+  <div class="chips" id="chips"></div>
+  <div class="strip" id="strip" hidden></div>
+  <div class="sg">
+   <div class="pin">
+    <div class="view" id="view"><canvas id="cv" aria-label="3D 动作演示"></canvas><div class="lbl" id="lbl"></div><div class="phase" id="phase" aria-hidden="true"></div><div class="warn" id="warn" hidden></div>
+     <div class="vw" role="group" aria-label="视角"><button data-v="a" type="button" aria-pressed="true">斜</button><button data-v="s" type="button" aria-pressed="false">侧</button><button data-v="f" type="button" aria-pressed="false">正</button><button data-v="t" type="button" aria-pressed="false">俯</button></div>
+     <div class="msg" id="msg">正在加载 3D 模型…</div></div>
+    <div class="ctl">
+     <button class="go" id="play" type="button">暂停</button><button id="sp" type="button" aria-pressed="false">慢放</button><button id="trl" type="button" aria-pressed="true">轨迹</button><button id="shl" type="button" aria-pressed="true">肩部高亮</button><button id="shw" type="button" aria-pressed="false">对比耸肩</button>
+    </div>
+   </div>
+   <div class="dcol">
+    <div class="det" id="det" aria-live="polite"></div>
+    <p class="legend"><b>画面说明</b>红线是手、脚或头走过的轨迹；青色是斜方肌和肩胛骨（错误示范时变成橙色）；耳朵到肩膀的细线越长，说明肩膀沉得越好。"对比耸肩"会切换成错误示范。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plan">
+ <div class="wrap">
+  <h2>每周三练，A、B 两套轮换</h2>
+  <p>每次都练到胸、背、腿。点动作名字可以回到上面看 3D 示范；练完一个就勾掉，勾选会记在这台手机上，第二天自动清空。</p>
+  <div class="tools">
+   <div class="box">
+    <div class="week" id="week"></div>
+    <p class="note">这周练 A-B-A，下周 B-A-B，依次轮换。休息日可以散步二三十分钟。</p>
+    <div class="days" id="days"></div>
+    <p class="note" style="margin-top:12px">组间休息：俯卧撑、划船、深蹲、弓步类 60–90 秒；Y-T-W、雪天使、提踵这类小动作 45–60 秒。每组结束时，应该还能再做 2–3 次。</p>
+    <div class="row" style="margin-top:8px"><button id="clr" type="button">清空今天的勾选</button></div>
+   </div>
+   <div class="box" aria-live="polite">
+    <h3>计时器</h3>
+    <div class="tm" id="tm">01:00</div>
+    <div class="ph" id="ph">组间休息</div>
+    <div class="pb"><i id="pb"></i></div>
+    <div class="row c"><button class="go" id="go" type="button">开始</button><button id="rs" type="button">重置</button></div>
+    <div class="row c" style="margin-top:12px" id="pre"></div>
+    <div class="ins">
+     <label>练习（秒）<input id="tw" type="number" min="0" max="600" inputmode="numeric" value="0"></label>
+     <label>休息（秒）<input id="tr" type="number" min="0" max="600" inputmode="numeric" value="60"></label>
+     <label>轮数<input id="tn" type="number" min="1" max="30" inputmode="numeric" value="1"></label>
+    </div>
+    <p class="note" style="margin-top:10px">最后 3 秒和每段结束时会响提示音，手机静音时听不到。</p>
+   </div>
+  </div>
+  <h3 style="margin-top:28px">四周一轮，怎么加难度</h3>
+  <div class="prog">
+   <div><b>第 1 周</b>每个动作 2 组，先学会动作，每组留 3–4 次余力。</div>
+   <div><b>第 2 周</b>加到 3 组，次数在范围的中间。</div>
+   <div><b>第 3 周</b>每组做到次数上限，下放改成慢速 3 秒。</div>
+   <div><b>第 4 周</b>能稳定做到上限的动作，换难一级的版本，次数回到下限，再重新往上加。</div>
+  </div>
+  <p class="note" style="margin-top:10px">判断标准只有一个：所有组都做到了次数上限，而且最后两次动作没有变形，下次就升级。做不到就继续留在这一级，这很正常。</p>
+ </div>
+</section>
+
+<section class="band" id="warm" style="background:var(--pan)">
+ <div class="wrap">
+  <h2>热身 5 分钟</h2>
+  <p>让心率上来、关节活动开。从上到下做一遍即可，不用休息。点动作名字，可以在上面的 3D 画面里看示范。</p>
+  <div class="steps" id="warmL"></div>
+ </div>
+</section>
+
+<section class="band" id="ladder">
+ <div class="wrap">
+  <h2>六个进阶系列</h2>
+  <p>这些系列按循序渐进的自重训练思路编排：每个动作都有更简单和更难的一级。每个系列从最容易的一级开始。找到你能标准做 8 次以上的那一级，练到"升级"后面的标准，再换下一级。点动作名字可以回到上面看 3D 示范。</p>
+  <div class="series" id="series"></div>
+  <p class="note" style="margin-top:12px">想按系列练：每次训练挑 3 个系列，比如俯卧撑、深蹲、举腿和引体、桥、倒立撑轮换，每个系列做当前那一级 2–3 组。没有单杠时，引体系列停在前两级，举腿系列停在前三级。</p>
+ </div>
+</section>
+
+<section class="band" id="cool" style="background:var(--pan)">
+ <div class="wrap">
+  <h2>放松拉伸 5 分钟</h2>
+  <p>练完趁身体热的时候做。拉到有牵拉感即可，不要拉到疼，保持均匀呼吸。</p>
+  <div class="steps" id="coolL"></div>
+ </div>
+</section>
+
+<section class="band safe" id="safe">
+ <div class="wrap">
+  <h2>安全提示</h2>
+  <ul>
+   <li><b>尖锐的痛、关节痛要马上停。</b>肌肉酸胀是正常的，关节刺痛、麻木、放射痛不正常。</li>
+   <li>有高血压、心脏病、近期受伤或手术，开始前先问医生。靠墙静蹲这类静止发力的动作会让血压升高，全程不要憋气。</li>
+   <li>椅子、桌子、门框用之前先用手用力压一压、拉一拉，确认不会滑、不会翻。折叠桌和带轮子的椅子不要用。</li>
+   <li>地面要防滑，光脚或穿防滑鞋，不要穿袜子在瓷砖上练。</li>
+   <li>动作用力时呼气，放松时吸气。头晕、胸闷、心慌就停下休息。</li>
+   <li><b>倒立和完整桥要循序渐进。</b>高血压、青光眼等眼部问题、颈椎或腰椎有伤，先问医生。倒立时下面放软垫，墙前清空，学会侧身下来再练。</li>
+   <li>门框单杠用之前先确认安装牢固，挂上去之前用力往下拉一拉。</li>
+   <li>同一个部位练完至少休息一天。睡眠不好或很累的日子，只做 2 组也可以。</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <p class="brand">原地练</p>
+  <p><b>关于本站：</b>一个不需要器械的居家徒手训练指南。动作示范由程序生成的 3D 人物完成，动作说明、进阶顺序和升级标准按常见的循序渐进训练方法整理。训练勾选和计时器设置只保存在你自己的浏览器里，不会上传。</p>
+  <p><b>免责声明：</b>本站内容只作一般健身参考，不是医疗建议，不能代替医生、物理治疗师或教练的指导。练习中出现疼痛、头晕、胸闷或任何不适，请立即停止；有慢性病、伤病或正在怀孕，开始前先咨询医生。</p>
+  <p class="note">3D 画面使用开源库 three.js。</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- poses ---------- */
+const RD=Math.PI/180;
+const FLAT={hd:[1,0,0],hn:[0,1,0]};
+const plank=(ax,ay,ang)=>({P:[ax+.92*Math.cos(ang*RD),ay+.92*Math.sin(ang*RD)],a:[90-ang,90-ang,90-ang]});
+const pu=(ang,hx,hz,ep,hd)=>Object.assign(plank(0,.12,ang),{hd:hd||[1,0,0],hn:[0,1,0],h:[hx,.06,hz],f:[0,.12,.09],fd:[.75,-.66,0],kp:[0,-1,0],ep});
+const dc=ang=>Object.assign(plank(0,.52,ang),FLAT,{h:[1.35,.06,.25],f:[0,.52,.09],fd:[.4,-.92,0],kp:[0,-1,0],ep:[-1,.4,.8]});
+const PR={P:[.92,.125],f:[0,.09,.1],fd:[-.9,-.4,0],kp:[0,-1,0]};
+const pr=(a,h,ep)=>Object.assign({},PR,{a,h,ep:ep||[0,1,0]});
+const tr=ang=>Object.assign(plank(-.25,.08,ang),{h:[1.08,.73,.25],f:[-.25,.08,.1],fd:[.25,.97,0],kp:[0,1,0],ep:[-1,-.6,.6]});
+const dr=L=>Object.assign(plank(.32,.08,90+L),{h:[.27,1.32,.05],f:[.32,.08,.12],fd:[.95,-.3,.15],kp:[1,0,.2],ep:[-1,-.3,.9]});
+const hip=(P)=>[P[0]+.04,P[1]+.02,.21];
+const ST={P:[0,.97],a:[0,0,0],f:[0,.08,.12],fd:[.95,-.3,.15],kp:[1,0,.3],ep:[-1,0,0]};
+const st=o=>Object.assign({},ST,o);
+const lg=(P,a,back)=>{const fr=[0,.08,.11],bk=[-.78,.12,.11],F=[.95,-.3,0],B=[.55,-.83,0],KF=[1,0,.1],KB=[.3,-1,0];
+ const m=v=>[v[0],v[1],-v[2]];
+ return {P,a,h:hip(P),ep:[-.4,0,1],f:back==='r'?[fr,m(bk)]:back==='l'?[bk,m(fr)]:[fr,m(fr)],fd:back==='r'?[F,B]:back==='l'?[B,F]:[F,F],kp:back==='r'?[KF,KB]:back==='l'?[KB,KF]:[KF,KF]}};
+const bg=(P,a)=>({P,a,h:hip(P),ep:[-.4,0,1],f:[[.28,.08,.11],[-.56,.53,-.1]],fd:[[.95,-.3,0],[-.95,-.3,0]],kp:[[1,0,.1],[.2,-1,0]]});
+const BD={hd:[1,0,0],hn:[0,1,0],P:[.45,.5],a:[75.5,75.5,80],h:[.88,.06,.2],f:[-.02,.07,.11],fd:[-1,-.25,0],kp:[1,-1,0],ep:[-1,0,0]};
+const bd=s=>{const A=[.88,.06,.2],X=[1.42,.64,.17],K=[-.02,.07,.11],Y=[-.43,.53,.11],m=v=>[v[0],v[1],-v[2]],kf=[-1,-.25,0],ky=[-.9,-.45,0];
+ return Object.assign({},BD,s?{h:[A,m(X)],f:[Y,m(K)],fd:[ky,kf],kp:[[0,-1,0],[1,-1,0]]}:{h:[X,m(A)],f:[K,m(Y)],fd:[kf,ky],kp:[[1,-1,0],[0,-1,0]]})};
+const BR={hd:[-1,0,0],hn:[0,1,0],f:[.32,.08,.13],fd:[-.95,-.3,0],kp:[0,1,0],ep:[0,1,.5],h:[.76,.05,.27]};
+
+const EX=[
+{id:'pushup',pt:'C',name:'俯卧撑',tg:'胸大肌、肩前侧、肱三头肌，同时练核心',mat:1,
+ kf:[[pu(20.7,1.27,.25,[-1,.4,.8]),1,.5],[pu(3,1.27,.25,[-1,.4,.8]),1.6,.3]],
+ st:['双手撑地，比肩略宽，手指朝前，手掌大致在肩膀下方。','双腿向后伸直，脚尖着地。从头到脚跟成一条直线，收紧腹部和臀部。','吸气，用约 2 秒屈肘下放，肘部和身体大约成 45 度，胸口下到离地一拳。','呼气，手掌推地回到起点，手臂伸直但不要锁死。'],
+ ms:['塌腰或撅屁股','肘部向两侧张开成 90 度，容易伤肩','只做半程，或者头先往下点','憋气'],
+ ez:'双手撑在桌沿或墙上做上斜俯卧撑，或改成跪姿。',hd:'下放 3 秒、底部停 1 秒；或做弓箭手俯卧撑。'},
+{id:'decline',pt:'C',name:'下斜俯卧撑',tg:'胸大肌上部、肩前侧',mat:1,prop:'chairF',
+ kf:[[dc(3.4),1,.5],[dc(-12.7),1.6,.3]],
+ st:['双脚放在稳固的椅子或沙发上，高度约到膝盖。','双手撑地，比肩略宽，身体成一条直线，腹部收紧。','屈肘下放，胸口向双手之间的地面靠近。','推地回到起点。'],
+ ms:['椅子会滑：先把椅背顶在墙上','脚垫高后更容易塌腰','脖子往前伸'],
+ ez:'先把标准俯卧撑练到每组 15 次，或者脚放在低一点的台阶上。',hd:'脚放得更高，或在底部停 2 秒。'},
+{id:'diamond',pt:'C',name:'钻石俯卧撑',tg:'肱三头肌、胸大肌内侧',mat:1,cam:[1.6,.7,1.9],
+ kf:[[pu(20.7,1.22,.06,[-1,.3,.25],[.3,0,-1]),1,.5],[pu(3,1.22,.06,[-1,.3,.25],[.3,0,-1]),1.6,.3]],
+ st:['两手拇指和食指相对，在胸口下方组成一个菱形。','身体成一条直线，和标准俯卧撑一样收紧。','下放时肘部贴着身体向后，不要向外打开。','胸口接近手背后推起。'],
+ ms:['肘部外翻','手放在脸的下方，位置太靠前','手腕疼还硬撑：改成双手与肩同宽的窄距版'],
+ ez:'双手与肩同宽的窄距俯卧撑，或跪姿钻石俯卧撑。',hd:'用 4 秒慢慢下放。'},
+
+{id:'superman',pt:'B',name:'超人式',tg:'下背部（竖脊肌）、臀部、上背',mat:1,
+ kf:[[pr([90,90,92],[1.93,.07,.25]),1,.6],[Object.assign(pr([90,73,70],[1.88,.42,.25]),{P:[.92,.135],f:[.03,.27,.1]}),1,1.6]],
+ st:['俯卧，双臂向前伸直，额头朝向地面。','收紧臀部，同时把手臂、胸口和双腿抬离地面几厘米。','在最高点停 2 秒，感觉背部和臀部在用力。','慢慢放下，放松一下再做下一次。'],
+ ms:['抬头看前方，脖子后仰','抬得太高，腰部挤压','靠甩动完成'],
+ ez:'左右交替，每次只抬一侧手臂和对侧腿。',hd:'顶端停 5 秒；或抬起后手脚小幅交替上下摆动 20 秒。'},
+{id:'ytw',pt:'B',name:'俯卧 Y-T-W',tg:'中下斜方肌、菱形肌、肩袖，改善圆肩',mat:1,cam:[-.4,1.9,1.8],
+ kf:[[pr([90,82,80],[1.74,.26,.57]),1,1.4,'Y'],[pr([90,82,80],[1.36,.26,.74]),1,1.4,'T'],[pr([90,82,80],[1.5,.24,.42],[-1,.3,.7]),1,1.4,'W']],
+ st:['俯卧，额头下垫一条毛巾，拇指朝上。点"俯视"看手臂的形状最清楚。','Y：双臂向斜上方伸成 Y 字，抬离地面，停 2 秒。','T：双臂向两侧伸成 T 字，夹紧肩胛骨抬起，停 2 秒。','W：屈肘，肘部靠近身体两侧成 W，肘和手一起抬起，肩胛骨向后下方收。每个字母 8 次算一组。'],
+ ms:['耸肩，肩膀靠近耳朵','用腰把上身抬起来','做得太快'],
+ ez:'每个字母只做 5 次，或者只做 T 和 W。',hd:'每次顶端停 3 秒，或手里握一瓶 500 毫升的水。'},
+{id:'angel',pt:'B',name:'反向雪天使',tg:'菱形肌、中下斜方肌、肩后侧、背阔肌',mat:1,cam:[-.4,1.9,1.8],
+ kf:[[pr([90,84,82],[.95,.2,.33],[0,1,.6]),1,.3],[pr([90,84,82],[1.36,.24,.74]),1,0],[pr([90,84,82],[1.82,.24,.46]),1,.4],[pr([90,84,82],[1.36,.24,.74]),1,0]],
+ st:['俯卧，额头垫毛巾，双臂放在大腿两侧，掌心朝下。','手臂抬离地面，保持悬空，贴着地面上方画一个大弧线，移到头顶。','再沿原路画回大腿旁边。','全程手臂不落地，一个来回约 4 秒。'],
+ ms:['手臂中途落地休息','耸肩','腰部过度后仰'],
+ ez:'只画半圈，从身侧到肩膀高度；或中途允许手轻触地面。',hd:'一个来回 6 秒，或手握小水瓶。'},
+{id:'birddog',pt:'B',name:'鸟狗式',tg:'下背部、臀部、核心稳定',mat:1,
+ kf:[[BD,1,.3],[bd(0),1.2,1.4],[BD,1,.3],[bd(1),1.2,1.4]],
+ st:['四点跪姿，手在肩膀正下方，膝盖在髋部正下方，背部放平。','同时把一侧手臂向前伸、对侧腿向后伸直，和身体成一条线。','停 2 秒，骨盆保持水平，不要往一侧翻。','收回，换另一侧。'],
+ ms:['腿抬得太高，导致塌腰','骨盆向一侧翻转','做得太快'],
+ ez:'只伸手，或只伸腿。',hd:'收回时手肘在身体下方碰膝盖，再伸出去；或顶端停 5 秒。'},
+{id:'tablerow',pt:'B',name:'桌下反向划船',need:'需要结实的桌子',tg:'背阔肌、菱形肌、肱二头肌',sup:1,prop:'table',cam:[.5,.35,2.6],
+ kf:[[tr(4),1.6,.4],[tr(20.2),1,.8]],
+ st:['先检查桌子：实木或金属、够重、不会翻。用手往下压、往外拉试一试，必要时在桌面压重物或让桌子靠墙。','仰躺在桌子下面，双手握住桌沿，与肩同宽。','脚跟着地，身体从头到脚成一条直线。','收紧肩胛骨，屈肘把胸口拉向桌沿，再慢慢放下到手臂伸直。'],
+ ms:['用轻桌或折叠桌，会翻倒，这是最危险的','臀部下垂','只用手臂拉，肩膀往前耸'],
+ ez:'屈膝，双脚踩地，身体更竖直。',hd:'双腿伸直、脚跟垫高，或顶端停 2 秒。'},
+{id:'doorrow',pt:'B',name:'门框划船',need:'需要结实的门框',tg:'背阔肌、菱形肌、肱二头肌',prop:'door',
+ kf:[[dr(25),1.6,.4],[dr(8),1,.8]],
+ st:['站在门口，面对门框的一侧立柱，双脚靠近门框。','双手一上一下抓牢立柱边缘。','身体向后倾，手臂伸直，身体保持一条直线。','收紧肩胛骨，屈肘把胸口拉向门框，再慢慢回到后倾位置。'],
+ ms:['手抓不牢就向后倒：先从小角度开始','塌腰','耸肩'],
+ ez:'脚离门框远一点，身体更竖直。',hd:'脚更靠近门框、身体更后倾，或单手做。'},
+
+{id:'squat',pt:'L',name:'徒手深蹲',tg:'大腿前侧、臀部、大腿内侧',mat:1,
+ kf:[[st({h:[.54,1.36,.17],ep:[0,-1,0]}),1.1,.4],[st({P:[-.22,.52],a:[30,38,20],h:[.55,.98,.17],kp:[1,0,.35],ep:[0,-1,0]}),1.6,.4]],
+ st:['双脚与肩同宽或略宽，脚尖稍微朝外。','双手向前平举保持平衡，挺胸，腹部收紧。','臀部向后、向下坐，膝盖顺着脚尖方向，蹲到大腿接近和地面平行。','全脚掌踩地，用力站起。'],
+ ms:['膝盖向内扣','脚跟抬起','弓背低头','蹲得太浅'],
+ ez:'坐到椅子上再站起来。',hd:'下蹲 3 秒、底部停 2 秒；膝盖没有不适时可以做跳跃深蹲。'},
+{id:'lunge',pt:'L',name:'反向弓步',tg:'臀部、大腿前侧、平衡',mat:1,
+ kf:[[lg([0,.97],[0,0,0]),1.1,.4],[lg([-.18,.57],[4,2,0],'r'),1.5,.4],[lg([0,.97],[0,0,0]),1.1,.4],[lg([-.18,.57],[4,2,0],'l'),1.5,.4]],
+ st:['双脚并拢站立，双手叉腰。','一条腿向后跨一大步，前脚掌着地。','两膝弯曲下沉，后膝接近地面，前膝在前脚正上方。','前脚跟用力，把后腿收回站直。两侧都做。'],
+ ms:['前膝内扣','步子太小，前膝过度前移','上身前倾太多'],
+ ez:'一手扶墙或椅背，蹲浅一些。',hd:'蹲到底停 2 秒，或改做保加利亚分腿蹲。'},
+{id:'bulgarian',pt:'L',name:'保加利亚分腿蹲',tg:'臀部、大腿前侧，单腿力量',prop:'chairB',
+ kf:[[bg([-.04,.93],[8,8,5]),1.1,.4],[bg([-.16,.56],[18,18,10]),1.6,.4]],
+ st:['背对稳固的椅子或沙发，站在约一大步远的地方。','一只脚的脚背放到椅面上。','前腿屈膝下蹲，后膝朝地面方向下沉，身体略微前倾。','前脚整个脚掌踩实，用力站起。做完一侧再换另一侧。'],
+ ms:['前脚离椅子太近，膝盖压力大','椅子会滑','前膝内扣'],
+ ez:'后脚放在低一点的台阶上，或一手扶墙。',hd:'用 3 秒下放；或背一个装了几瓶水的背包。'},
+{id:'bridge',pt:'L',name:'臀桥',tg:'臀部、大腿后侧',sup:1,mat:1,
+ kf:[[Object.assign({P:[.85,.13],a:[90,90,90]},BR),1,.5],[Object.assign({P:[.88,.37],a:[120,108,90]},BR),1,1.6]],
+ st:['仰卧，屈膝，双脚平放地面，脚跟离臀部大约一个小臂的距离。','双手放在身体两侧。','收紧臀部，把臀部向上顶，直到肩、髋、膝成一条斜线。','顶端停 2 秒，再慢慢放下。'],
+ ms:['用腰往上顶，腰部过度后仰','膝盖向外翻或向内扣','脚离臀部太远，大腿后侧容易抽筋'],
+ ez:'抬起的幅度小一点。',hd:'单腿臀桥：一条腿伸直抬起，只用另一条腿发力。'},
+{id:'wallsit',pt:'L',name:'靠墙静蹲',tg:'大腿前侧耐力',prop:'wall',
+ kf:[[st({P:[0,.86],h:[.04,.75,.23],f:[.45,.08,.13],fd:[.95,-.3,.1],kp:[1,0,.15]}),1.2,.6],[st({P:[0,.52],h:[.33,.57,.17],f:[.45,.08,.13],fd:[.95,-.3,.1],kp:[1,0,.15]}),1.6,2.4]],
+ st:['背靠墙站立，双脚向前走大约两个脚长。','沿着墙往下滑，直到大腿接近和地面平行，膝盖在脚踝正上方。','背部贴墙，正常呼吸，开始计时。','时间到了沿墙慢慢站起。'],
+ ms:['膝盖超出脚尖太多','憋气','双手压大腿借力'],
+ ez:'蹲高一点，膝盖弯曲小一些。',hd:'蹲得更低，或抬起一条腿。'},
+{id:'calf',pt:'L',name:'提踵',tg:'小腿',cam:[.9,.3,2.2],
+ kf:[[st({h:[.03,.85,.23],fd:[1,-.4,0],kp:[1,0,.1]}),.9,.4],[st({P:[.04,1.06],h:[.07,.94,.23],f:[.04,.17,.12],fd:[.55,-.85,0],kp:[1,0,.1]}),.9,1]],
+ st:['双脚与髋同宽站立，可以一手扶墙。','脚尖用力，把脚跟尽量抬高。','最高点停 1 秒，再慢慢放下。','站在台阶边缘做，脚跟可以低于台阶，幅度更大。'],
+ ms:['快速弹起弹落','身体前后晃'],
+ ez:'双脚做，扶墙。',hd:'单脚提踵。'}
+];
+
+/* ---------- progression series ---------- */
+const pl=(ax,ay,ang,d)=>{d=d||.92;return {P:[ax+d*Math.cos(ang*RD),ay+d*Math.sin(ang*RD)],a:[90-ang,90-ang,90-ang]}};
+
+const wp=ang=>Object.assign(pl(0,.08,ang),{h:[.88,1.32,.25],f:[0,.08,.1],fd:[1,-.15,0],kp:[1,0,.1],ep:[-1,-.4,.8],hd:[0,1,0],hn:[-1,0,0]});
+const ip=ang=>Object.assign(pl(0,.08,ang),FLAT,{h:[1.2,.5,.25],f:[0,.08,.09],fd:[.75,-.66,0],kp:[0,-1,0],ep:[-1,.3,.8]});
+const kn=ang=>Object.assign(pl(0,.06,ang,.5),FLAT,{h:[.79,.06,.25],f:[-.404,.207,.09],fd:[-.85,.2,0],kp:[0,-1,0],ep:[-1,.4,.8]});
+const ue=ang=>Object.assign(pl(0,.12,ang),FLAT,{h:[[1.27,.17,.3],[1.27,.06,-.3]],f:[0,.12,.09],fd:[.75,-.66,0],kp:[0,-1,0],ep:[-1,.4,.9]});
+const oa=ang=>{const s=pl(0,.12,ang),a=s.a[0]*RD,u=[Math.sin(a),Math.cos(a)],f=[Math.cos(a),-Math.sin(a)];
+ return Object.assign(s,{h:[[1.27,.06,.06],[s.P[0]+.08*u[0]-.14*f[0],s.P[1]+.08*u[1]-.14*f[1],-.03]],hd:[[1,0,0],[-1,0,0]],hn:[[0,1,0],[0,1,0]],f:[[0,.12,.33],[0,.12,-.33]],fd:[.75,-.66,0],kp:[0,-1,0],ep:[[-1,.4,.6],[0,1,-.8]]})};
+const sq=o=>Object.assign({P:[0,.97],a:[0,0,0],f:[0,.08,.14],fd:[.95,-.3,.15],kp:[1,0,.3],ep:[0,-1,0],h:[.54,1.36,.17]},o);
+const CS={h:[.36,.98,.2],hd:[1,-.3,0],hn:[0,1,.1],ep:[-.3,-1,.6]};
+const AP={stand:{P:[0,.95],a:[5,5,0],f:[[0,.08,.1],[.35,.28,-.1]],fd:[[.95,-.3,.1],[.6,.6,0]],kp:[[1,0,.2],[1,.3,0]]},
+ bot:{P:[-.3,.4],a:[42,45,25],f:[[0,.08,.1],[.5,.32,-.1]],fd:[[.95,-.3,.1],[.25,.95,0]],kp:[[1,0,.2],[0,1,0]]}};
+const hangP=(sx,sy,a)=>[sx-.435*Math.sin(a*RD),sy-.435*Math.cos(a*RD)];
+const pf=(sx,sy,o)=>{const lean=-4,P=hangP(sx,sy,lean);return Object.assign({P,a:[lean,lean,lean-8],h:[-.02,2.09,.27],hd:[0,1,0],hn:[-1,0,0],ep:[.3,-1,.7],
+ f:[P[0]-.2,P[1]-.62,.06],kp:[1,0,0],fd:[-.5,-.85,0]},o||{})};
+const hl=(sy,leg)=>{const lean=-3,P=hangP(-.12,sy,lean),hx=P[0]+.07*Math.sin(-lean*RD),hy=P[1]-.07;
+ return Object.assign({P,a:[lean,lean,lean-6],h:[-.02,2.09,.27],hd:[0,1,0],hn:[-1,0,0],ep:[0,-1,.5],kp:[1,0,0]},
+  leg==='down'?{f:[hx+.03,hy-.84,.1],fd:[.35,-.94,0]}:leg==='knee'?{f:[hx+.43,hy-.43,.1],fd:[.95,-.3,0]}:{fa:[leg,leg],f:[hx,hy-.84,.1],fd:leg<-45?[.4,-.9,0]:[.35,.94,0]})};
+const LY={P:[.85,.13],a:[90,90,90],h:[.76,.05,.27],hd:[-1,0,0],hn:[0,1,0],ep:[0,1,.3]};
+const ly=o=>Object.assign({},LY,o);
+const hs=(sy,o)=>Object.assign({P:[.22,sy+.435],a:[180,180,184],h:[.22,.06,.25],hd:[1,0,0],hn:[0,1,0],f:[.05,Math.min(sy+1.343,1.95),.07],fd:[.12,.99,0],kp:[1,0,0],ep:[.5,0,.9]},o||{});
+const pk=(hip,a,h,o)=>{const u=[Math.sin(a[0]*RD),Math.cos(a[0]*RD)];return Object.assign({P:[hip[0]+.07*u[0],hip[1]+.07*u[1]],a,h},FLAT,o)};
+
+const SX=[
+{id:'wallpush',name:'墙壁俯卧撑',tg:'胸、肩前侧、肱三头肌；零基础或伤后恢复的起点',prop:'wallF',ph:'推回|靠近',up:'3 组 × 40 次',
+ kf:[[wp(74),1,.4],[wp(61),1.6,.3]],
+ st:['面对墙站立，脚离墙大约一臂远，双脚与髋同宽。','双手按在墙上，高度与肩齐平，比肩略宽。','身体保持一条直线，屈肘让胸口慢慢靠近墙面。','停一下，手掌推墙回到起点。'],
+ ms:['塌腰或屁股向后撅','脚离墙太近，几乎没有负重','耸肩']},
+{id:'inclinepush',name:'上斜俯卧撑',need:'需要结实的椅子',tg:'胸、肩前侧、肱三头肌',prop:'chairH',ph:'推起|下放',up:'3 组 × 30 次',
+ kf:[[ip(42),1,.4],[ip(31),1.6,.3]],
+ st:['椅子靠墙放稳，双手撑在座面前沿。','双脚向后走，身体从头到脚成一条斜线。','屈肘下放，胸口靠近座面边缘。','推回起点，全程收紧腹部和臀部。'],
+ ms:['椅子没靠墙，会向前滑','腰往下塌','只动头，胸口没下去']},
+{id:'kneepush',name:'跪姿俯卧撑',tg:'胸、肩前侧、肱三头肌',mat:1,ph:'推起|下放',up:'3 组 × 25 次',
+ kf:[[kn(34.5),1,.4],[kn(8.6),1.6,.3]],
+ st:['双膝跪在垫子上，小腿抬起，双手撑地比肩略宽。','从头到膝盖成一条直线，臀部不要翘高。','屈肘下放，胸口接近地面。','推地回到起点。'],
+ ms:['臀部撅起，变成只动手臂','膝盖下没有垫子，跪得疼','肘部向外张成 90 度']},
+{id:'unevenpush',name:'偏重俯卧撑',need:'需要一本厚书或砖块',tg:'让一侧手臂承担更多重量，为单臂俯卧撑打基础',mat:1,prop:'book',ph:'推起|下放',up:'每侧 2 组 × 20 次',
+ kf:[[ue(20.7),1,.4],[ue(3),1.6,.3]],
+ st:['一只手撑在厚书或结实的砖块上，另一只手撑地，两手比肩略宽。','身体保持一条直线，不要向一侧倾斜。','屈肘下放，重心偏向撑地的那只手。','推起。做完一侧换手再做。'],
+ ms:['身体扭转，一侧肩膀先下去','垫的东西会滑','两侧次数差太多']},
+{id:'onearmpush',name:'单臂俯卧撑',tg:'胸、肱三头肌，加上核心抗旋转的力量',mat:1,ph:'推起|下放',up:'每侧 1 组 × 10 次以上，已经是很高的水平',
+ kf:[[oa(22),1.2,.4],[oa(7),2,.3]],
+ st:['双脚分开，比肩宽很多，这样更容易稳住。','一只手撑在胸口正下方，另一只手放在背后。','收紧腹部和臀部，屈肘慢慢下放，身体不要转。','推起回到起点。做不到全程时，先只做上半程。'],
+ ms:['身体向一侧翻转','脚距太窄，失去平衡','靠快速弹起完成']},
+
+{id:'chairsquat',name:'扶椅深蹲',need:'需要结实的椅子',tg:'大腿前侧、臀部；先学会蹲到底',prop:'chairS',ph:'站起|蹲下',up:'3 组 × 30 次',
+ kf:[[sq(Object.assign({a:[10,12,5]},CS)),1.1,.4],[sq(Object.assign({P:[-.25,.42],a:[35,40,25],kp:[1,0,.35]},CS)),1.8,.4]],
+ st:['面对椅背站立，双手轻扶椅背顶端。','双脚与肩同宽，脚尖略朝外。','手扶着保持平衡，臀部向后向下坐，尽量蹲到底。','双腿发力站起，手只帮忙平衡，不要拉椅子。'],
+ ms:['用手把自己拉起来','膝盖向内扣','脚跟离地']},
+{id:'halfsquat',name:'半蹲',tg:'大腿前侧、臀部',ph:'站起|半蹲',up:'3 组 × 40 次',
+ kf:[[sq({}),1,.3],[sq({P:[-.1,.76],a:[15,18,8],h:[.55,1.2,.18],kp:[1,0,.32]}),1.3,.5]],
+ st:['双脚与肩同宽，双手向前平举。','臀部向后坐，蹲到大腿和小腿大约成直角就停。','停 1 秒，双腿发力站起。','全程背部挺直，膝盖对着脚尖方向。'],
+ ms:['弓背','膝盖内扣','站起时猛地锁死膝盖']},
+{id:'narrowsquat',name:'窄距深蹲',tg:'大腿前侧和臀部，对脚踝和平衡要求更高',ph:'站起|蹲下',up:'3 组 × 20 次',
+ kf:[[sq({f:[0,.08,.06],kp:[1,0,.05]}),1.1,.4],[sq({P:[-.24,.5],a:[32,40,20],h:[.55,.98,.17],f:[0,.08,.06],kp:[1,0,.05]}),1.7,.4]],
+ st:['双脚并拢，或只留一拳宽。','双手向前平举，挺胸。','慢慢蹲到底，膝盖向前，脚跟不离地。','站起回到起点。'],
+ ms:['脚跟抬起','上身过度前倾','蹲到底时腰部松掉']},
+{id:'unevensquat',name:'偏重深蹲',need:'需要一本厚书或台阶',tg:'让一条腿承担大部分重量，为单腿深蹲打基础',prop:'step',ph:'站起|蹲下',up:'每侧 2 组 × 20 次',
+ kf:[[sq({f:[[0,.08,.14],[0,.22,-.16]],kp:[[1,0,.3],[1,0,-.1]]}),1.1,.4],[sq({P:[-.22,.55],a:[30,38,20],h:[.55,.98,.17],f:[[0,.08,.14],[0,.22,-.16]],kp:[[1,0,.3],[1,0,-.1]]}),1.7,.4]],
+ st:['一只脚踩在厚书或台阶上，另一只脚踩地。','重心放在踩地的那条腿上，抬高的脚只轻轻辅助。','向后坐蹲到底，再站起。','做完一侧，换脚再做。'],
+ ms:['重心偏向抬高的那只脚','膝盖内扣','蹲得太浅']},
+{id:'assistpistol',name:'辅助单腿深蹲',need:'需要可以扶的门框或柱子',tg:'单腿力量和平衡',prop:'pole',ph:'站起|蹲下',up:'每侧 2 组 × 15 次，扶的手几乎不用力',
+ kf:[[Object.assign({},AP.stand,{h:[[.15,.95,.42],[.45,1.2,-.15]],ep:[[-.3,-1,.6],[0,-1,-.3]]}),1.3,.4],[Object.assign({},AP.bot,{h:[[.15,.9,.42],[.5,.9,-.15]],ep:[[-.3,-1,.6],[0,-1,-.3]]}),2,.4]],
+ st:['站在门框旁，一只手扶住门框，另一只手向前伸。','一条腿向前伸直离地，用支撑腿慢慢蹲下。','手只帮忙保持平衡，能少借力就少借力。','蹲到底后用支撑腿站起，换腿再做。'],
+ ms:['用手把身体拉起来','支撑腿脚跟离地','向前伸的腿碰到地面']},
+{id:'pistol',name:'单腿深蹲',tg:'单腿力量、平衡和柔韧的综合',ph:'站起|蹲下',up:'每侧 2 组 × 10 次以上，已经是很高的水平',
+ kf:[[Object.assign({},AP.stand,{h:[.45,1.2,.15],ep:[0,-1,.3]}),1.3,.4],[Object.assign({},AP.bot,{h:[.5,.9,.15],ep:[0,-1,.3]}),2,.4]],
+ st:['单腿站立，另一条腿和双手一起向前伸。','支撑腿慢慢蹲到底，上身自然前倾保持平衡。','底部停一下，脚掌踩实，站起。','换腿再做。'],
+ ms:['底部突然失去控制坐下去','膝盖内扣','前伸的腿下垂碰地']},
+
+{id:'hang',name:'单杠悬垂',need:'需要单杠',tg:'握力和肩胛下沉，为引体向上打基础',prop:'bar',cam:[1.8,.5,1.7],ph:'放松|下沉',up:'能挂 60 秒；肩胛下沉 3 组 × 10 次',
+ kf:[[pf(-.12,1.52),1,.6],[pf(-.12,1.63),.8,1.2]],
+ st:['先确认单杠装牢，能承受全身体重。','双手正握单杠，比肩略宽，身体放松挂直。','手臂不弯，把肩膀向下沉、远离耳朵，身体会上升几厘米。','停 2 秒再放松，反复做。'],
+ ms:['单杠没装牢','耸肩挂着，肩膀贴着耳朵','身体大幅摆动']},
+{id:'halfpull',name:'半程引体',need:'需要单杠',tg:'背阔肌、肱二头肌',prop:'bar',cam:[1.8,.5,1.7],ph:'下放|拉起',up:'3 组 × 12 次',
+ kf:[[pf(-.13,1.8),1.4,.3],[pf(-.15,2.03),1,.6]],
+ st:['踩着椅子或跳上去，停在手臂弯曲大约 90 度的位置。','从这里发力，把下巴拉过单杠。','慢慢下放回到手臂 90 度，不要完全挂直。','一次都拉不上去时，先练在顶端停住、慢慢下放。'],
+ ms:['踢腿借力','下放太快','只拉到一半就放下']},
+{id:'pullup',name:'引体向上',need:'需要单杠',tg:'背阔肌、菱形肌、肱二头肌',prop:'bar',cam:[1.8,.5,1.7],ph:'下放|拉起',up:'3 组 × 10 次',
+ kf:[[pf(-.12,1.57),1.8,.4],[pf(-.15,2.03),1.2,.6]],
+ st:['正握单杠，比肩略宽，身体挂直，肩膀先下沉。','屈肘把胸口拉向单杠，直到下巴过杠。','顶端停一下，再用 2 秒慢慢放到手臂伸直。','双腿保持安静，不要蹬腿摆动。'],
+ ms:['摆腿借力','下放时直接掉下去','伸长脖子用下巴够单杠']},
+{id:'narrowpull',name:'窄握引体',need:'需要单杠',tg:'背阔肌、肱二头肌，手臂负担更大',prop:'bar',cam:[1.8,.5,1.7],ph:'下放|拉起',up:'3 组 × 10 次',
+ kf:[[pf(-.12,1.57,{h:[-.02,2.09,.07],ep:[.4,-1,.25]}),1.8,.4],[pf(-.15,2.03,{h:[-.02,2.09,.07],ep:[.4,-1,.25]}),1.2,.6]],
+ st:['双手靠近握杠，中间大约一拳宽。','肩膀下沉，屈肘把身体拉上去，下巴过杠。','慢慢下放到手臂伸直。','这一级为单臂辅助引体做准备。'],
+ ms:['用力过猛，手肘不舒服','摆腿','下放不完整']},
+{id:'assistonearm',name:'单臂辅助引体',need:'需要单杠',tg:'单侧背部和手臂力量',prop:'bar',cam:[1.8,.5,1.7],ph:'下放|拉起',up:'每侧 2 组 × 8 次',
+ kf:[[pf(-.12,1.57,{h:[[-.02,2.09,.06],[-.04,1.88,.05]],hd:[[0,1,0],[0,1,0]],hn:[[-1,0,0],[-1,0,0]],ep:[[.3,-1,.7],[.6,-1,-.6]]}),1.8,.4],
+     [pf(-.15,2.03,{h:[[-.02,2.09,.06],[-.04,1.88,.05]],hd:[[0,1,0],[0,1,0]],hn:[[-1,0,0],[-1,0,0]],ep:[[.3,-1,.7],[.6,-1,-.6]]}),1.3,.6]],
+ st:['一只手握杠，另一只手抓住这只手的手腕或小臂。','握杠的手主要发力，辅助的手尽量少用力。','把下巴拉过杠，再慢慢放下。','辅助的手抓得越低，难度越大。换手再做。'],
+ ms:['辅助的手用力太多','身体旋转','手肘刺痛还继续']},
+
+{id:'kneetuck',name:'仰卧收膝',tg:'下腹部和髋部屈肌',sup:1,mat:1,ph:'伸腿|收膝',up:'3 组 × 35 次',
+ kf:[[ly({f:[-.06,.11,.1],fd:[-.3,.95,0],kp:[0,1,0]}),1.2,.3],[ly({f:[.42,.24,.1],fd:[-.6,.8,0],kp:[.4,1,0]}),1,.5]],
+ st:['仰卧，双手放在身体两侧，掌心向下。','双腿伸直，脚跟稍微离地。','屈膝，把膝盖拉向胸口，下背部贴住地面。','慢慢伸直双腿回到起点，脚跟不落地。'],
+ ms:['下背部拱起离地','靠甩腿完成','憋气']},
+{id:'bentraise',name:'仰卧屈膝举腿',tg:'下腹部',sup:1,mat:1,ph:'放下|抬起',up:'3 组 × 30 次',
+ kf:[[ly({f:[.17,.13,.1],fd:[-.7,-.2,0],kp:[0,1,0]}),1.6,.3],[ly({f:[.35,.56,.1],fd:[-.9,.4,0],kp:[.7,.7,0]}),1,.5]],
+ st:['仰卧，双腿抬起，膝盖弯成大约 90 度。','保持膝盖角度，把大腿抬到垂直地面。','慢慢放下，脚跟接近地面时停住。','再抬起，下背部全程贴地。'],
+ ms:['放下时腰部离地','速度太快','膝盖角度一直在变']},
+{id:'straightraise',name:'仰卧直腿举腿',tg:'下腹部、髋部屈肌',sup:1,mat:1,ph:'放下|抬起',up:'3 组 × 20 次',
+ kf:[[ly({fa:[174,174],f:[0,.1,.1],fd:[.1,.99,0],kp:[0,1,0]}),2,.3],[ly({fa:[92,92],f:[.75,.99,.1],fd:[.99,.05,0],kp:[0,1,0]}),1.2,.5]],
+ st:['仰卧，双腿伸直并拢，双手压在身体两侧。','保持腿伸直，把腿抬到与地面垂直。','用 2–3 秒慢慢放下，脚跟离地一点就停。','再抬起。腰离地说明还太难，先退回屈膝版。'],
+ ms:['腰拱起离地','屈膝偷力','放下太快砸地']},
+{id:'hangknee',name:'悬垂屈膝举腿',need:'需要单杠',tg:'腹部、握力',prop:'bar',cam:[1.8,.5,1.7],ph:'放下|抬膝',up:'3 组 × 15 次',
+ kf:[[hl(1.57,'down'),1.4,.4],[hl(1.57,'knee'),1,.6]],
+ st:['双手握杠挂直，肩膀下沉。','屈膝，把膝盖抬到与髋同高或更高。','慢慢放下，身体不要前后摆。','身体晃得厉害时，每次放下后停 1 秒再做。'],
+ ms:['甩腿借力摆动','只抬小腿不抬大腿','耸肩挂着']},
+{id:'hangleg',name:'悬垂直腿举腿',need:'需要单杠',tg:'腹部、髋部屈肌、握力',prop:'bar',cam:[1.8,.5,1.7],ph:'放下|举腿',up:'3 组 × 15 次，已经是很高的水平',
+ kf:[[hl(1.57,-88),1.8,.4],[hl(1.57,0),1.3,.6]],
+ st:['双手握杠挂直，双腿并拢伸直。','腹部发力，把伸直的双腿抬到与地面平行或更高。','顶端停一下，再慢慢放下。','全程控制，不要靠摆动。'],
+ ms:['屈膝偷力','摆动','下放时直接掉下去']},
+
+{id:'singlebridge',name:'单腿臀桥',tg:'臀部、大腿后侧，单侧发力',sup:1,mat:1,ph:'放下|推起',up:'每侧 3 组 × 15 次',
+ kf:[[Object.assign({P:[.85,.13],a:[90,90,90]},BR,{fa:[NaN,165],f:[[.32,.08,.13],[.05,.3,-.1]],fd:[[-.95,-.3,0],[-.6,.8,0]]}),1,.5],
+     [Object.assign({P:[.88,.37],a:[120,108,90]},BR,{fa:[NaN,150],f:[[.32,.08,.13],[.1,.84,-.1]],fd:[[-.95,-.3,0],[-.6,.8,0]]}),1,1.6]],
+ st:['仰卧屈膝，一只脚踩地，另一条腿伸直抬起。','踩地的脚跟用力，把臀部推高，肩、髋、膝成一条线。','顶端停 2 秒，骨盆保持水平。','慢慢放下，换腿再做。'],
+ ms:['骨盆向一侧歪','用腰往上顶','脚离臀部太远']},
+{id:'straightbridge',name:'直腿桥',tg:'臀部、大腿后侧、背部和肩后侧',sup:1,mat:1,ph:'坐下|推起',up:'3 组 × 20 次',
+ kf:[[Object.assign({P:[.895,.19],a:[30,30,25]},{h:[1.3,.06,.24],hd:[-1,0,0],hn:[0,1,0],f:[0,.08,.1],fd:[-.45,.89,0],kp:[0,1,0],ep:[1,0,.2]}),1.2,.5],
+     [Object.assign(pl(0,.08,22),{h:[1.3,.06,.24],hd:[-1,0,0],hn:[0,1,0],f:[0,.08,.1],fd:[-.45,.89,0],kp:[0,1,0],ep:[1,0,.2]}),1.2,1.6]],
+ st:['坐在地上，双腿伸直，双手撑在臀部后方，指尖朝向脚。','手掌和脚跟用力，把臀部推高，直到身体从肩到脚成一条直线。','顶端停 2 秒，眼睛看斜上方。','慢慢坐回地面。'],
+ ms:['臀部推不高，身体弯成折线','耸肩','手腕疼还硬撑：可以握拳或手指朝外']},
+{id:'fullbridge',name:'完整桥',tg:'整个身体后侧的力量和肩、胸的柔韧',sup:1,mat:1,ph:'放下|推起',up:'3 组 × 8 次；腰部不舒服就停在直腿桥',
+ kf:[[{P:[.85,.13],a:[90,90,90],h:[1.33,.06,.2],hd:[-1,0,0],hn:[0,1,0],f:[.36,.08,.13],fd:[-.95,-.3,0],kp:[0,1,0],ep:[-.3,1,.3]},1.6,.6],
+     [{P:[.8,.75],a:[115,150,172],h:[1.33,.06,.2],hd:[-1,0,0],hn:[0,1,0],f:[.36,.08,.13],fd:[-.95,-.3,0],kp:[0,1,0],ep:[-.3,1,.3]},1.8,1.6]],
+ st:['仰卧屈膝，双脚踩地，双手放在耳朵两侧，指尖朝向肩膀。','手脚同时用力，把臀部和身体推起，手臂逐渐伸直。','顶端保持几秒，头部自然垂下。','慢慢屈肘，后脑先着地，再整个人放回地面。'],
+ ms:['没热身就做','肩膀柔韧不够还硬推，腰部压力太大','下来时头部砸地']},
+
+{id:'pike',name:'派克俯卧撑',tg:'肩部、肱三头肌，为倒立撑打基础',mat:1,ph:'推起|下放',up:'3 组 × 15 次',
+ kf:[[pk([.4,.84],[125,125,140],[.84,.06,.25],{f:[0,.08,.1],fd:[.6,-.8,0],kp:[-1,0,0],ep:[-.5,.2,.9]}),1,.4],
+     [pk([.4,.84],[140,145,175],[.84,.06,.25],{f:[0,.08,.1],fd:[.6,-.8,0],kp:[-1,0,0],ep:[-.5,.2,.9]}),1.6,.3]],
+ st:['双手撑地，双脚走近，臀部抬高，身体成倒 V 字。','头朝双手之间的地面，屈肘下放。','头接近地面时停一下。','推起回到倒 V 字。'],
+ ms:['臀部掉下来，变成普通俯卧撑','肘部向两侧打开','头直接碰地']},
+{id:'elevpike',name:'脚垫高派克俯卧撑',need:'需要结实的椅子',tg:'肩部、肱三头肌，更接近倒立',prop:'chairF',ph:'推起|下放',up:'3 组 × 12 次',
+ kf:[[pk([.7,1.02],[160,160,170],[.92,.06,.25],{f:[0,.52,.1],fd:[.9,-.3,0],kp:[-1,0,0],ep:[-.5,.2,.9]}),1,.4],
+     [pk([.74,.86],[165,168,178],[.92,.06,.25],{f:[0,.52,.1],fd:[.9,-.3,0],kp:[-1,0,0],ep:[-.5,.2,.9]}),1.6,.3]],
+ st:['双脚放在结实的椅子上，双手撑地，臀部抬高，身体更接近倒立。','屈肘，让头部朝地面下放。','头接近地面时停一下。','推起回到起点。'],
+ ms:['椅子会滑','腰塌下去','头砸地']},
+{id:'wallhold',name:'靠墙倒立',need:'需要一面结实的墙',tg:'肩部支撑力量和倒立时的身体控制',sup:1,mat:1.02,prop:'wallH',ph:'顶高|保持',up:'能保持 2 分钟',
+ kf:[[hs(.6),1.2,1.2],[hs(.575),1.2,1.2]],
+ st:['双手撑地，离墙大约一个小臂远。','一条腿蹬地、另一条腿向上摆，脚跟靠到墙上。','手臂伸直，肩膀用力把身体顶高，腹部收紧。','保持 20–60 秒，再一条腿一条腿慢慢下来。'],
+ ms:['手离墙太远，腰部过度弯曲','肘部弯曲撑不住','憋气']},
+{id:'halfhspu',name:'靠墙半程倒立撑',need:'需要一面结实的墙',tg:'肩部、肱三头肌',sup:1,mat:1.02,prop:'wallH',ph:'推起|下放',up:'3 组 × 10 次',
+ kf:[[hs(.59),1.1,.4],[hs(.45),1.6,.3]],
+ st:['靠墙倒立，手臂伸直。','屈肘下放，到头离地面还有一半距离就停。','停一下，推回手臂伸直。','可以在地上放一个靠垫，提示下放的深度。'],
+ ms:['下放太深失去控制','肘部向两侧打开','身体离开墙面']},
+{id:'wallhspu',name:'靠墙倒立撑',need:'需要一面结实的墙',tg:'肩部和肱三头肌的最高级别',sup:1,mat:1.02,prop:'wallH',ph:'推起|下放',up:'3 组 × 8 次，已经是很高的水平',
+ kf:[[hs(.59),1.2,.4],[hs(.315),2,.3]],
+ st:['靠墙倒立，手臂伸直，脚跟靠墙。','慢慢屈肘，头顶轻触地面（下面放一个软垫）。','推回到手臂伸直。','全程收紧腹部，眼睛看双手之间。'],
+ ms:['头部砸地','踢腿借力','用脖子顶地发力']}
+];
+/* ---------- core ---------- */
+const fp=th=>{const s=pl(0,.1,th),sx=1.355*Math.cos(th*RD);return Object.assign(s,{h:[sx+.25,.05,.12],hd:[1,0,-.3],hn:[0,1,0],ep:[0,-1,.25],f:[0,.1,.09],fd:[.75,-.66,0],kp:[0,-1,0]})};
+const SPB={P:[.92,0],a:[90,90,90],f:[[0,0,.075],[0,0,-.045]],fd:[.2,-.98,0],kp:[0,-1,0],hd:[[NaN,NaN,NaN],[0,-1,0]],hn:[[NaN,NaN,NaN],[0,0,1]]};
+const spk=up=>Object.assign({},SPB,{h:[up?[1.355,0,.73]:[.92,-.04,.2],[1.355,-.25,-.47]],ep:[up?[1,0,0]:[0,.6,1],[0,0,-1]]});
+const DB0={h:[1.285,.68,.18],ep:[0,0,1],f:[.35,.56,.1],kp:[.7,.7,0],fd:[-.9,.4,0]};
+const db=side=>{const s=ly(Object.assign({},DB0));const m=v=>[v[0],v[1],-v[2]];
+ const armUp=[1.285,.68,.18],armOver=[1.82,.2,.2],legT=[.35,.56,.1],legX=[-.05,.22,.1];
+ if(side===1){s.h=[armOver,m(armUp)];s.f=[legT,m(legX)];s.kp=[[.7,.7,0],[0,1,0]];s.fd=[[-.9,.4,0],[-.3,.95,0]]}
+ if(side===2){s.h=[armUp,m(armOver)];s.f=[legX,m(legT)];s.kp=[[0,1,0],[.7,.7,0]];s.fd=[[-.3,.95,0],[-.9,.4,0]]}
+ return s};
+const cr=(a2,a3)=>{const u2=[Math.sin(a2*RD),Math.cos(a2*RD)],f2=[-Math.cos(a2*RD),Math.sin(a2*RD)],cx=1.11+.14*u2[0]+.13*f2[0],cy=.13+.14*u2[1]+.13*f2[1];
+ return Object.assign({},BR,{P:[.85,.13],a:[90,a2,a3],h:[[cx,cy,-.07],[cx,cy,.07]],hd:[[NaN,NaN,NaN],[NaN,NaN,NaN]],hn:[[NaN,NaN,NaN],[NaN,NaN,NaN]],ep:[[0,.3,1],[0,.3,-1]]})};
+const hw=(a2,fa,w)=>({P:[.85,.13],a:[90,a2,a2-10],h:[w,.42,.14],ep:[0,1,.3],fa:[fa,fa],f:[0,.3,.1],fd:[-.9,.43,0],kp:[0,1,0]});
+const cl=side=>{const s=pu(21,1.27,.25,[-1,.4,.8]);
+ const m=side===3||side===4,fw=side===1||side===2;
+ if(m||fw){const a=s.a[0]*RD,N=[s.P[0]+.48*Math.sin(a),s.P[1]+.48*Math.cos(a)];s.P=[s.P[0],s.P[1]+(m?.08:.06)];
+  const d=Math.atan2(N[0]-s.P[0],N[1]-s.P[1])/RD;s.a=[d,d,d]}
+ const lift=m?[.38,.25]:[.72,.12],kk=m?[1,-.3,0]:[1,0,0],back=m||fw?.05:0;
+ if(side===1||side===3){s.f=[[lift[0],lift[1],.09],[back,.12,-.09]];s.kp=[kk,[0,-1,0]]}
+ else if(side===2||side===4){s.f=[[back,.12,.09],[lift[0],lift[1],-.09]];s.kp=[[0,-1,0],kk]}
+ return s};
+const SB={P:[.903,.185],a:[38,38,30],h:[1.3,.06,.22],hd:[-1,0,0],hn:[0,1,0],ep:[1,0,.2],kp:[0,1,0],fd:[-.8,.6,0]};
+const sb=(x,y,c)=>Object.assign({},SB,{f:[[x,y,c+.06],[x,y,c-.06]]});
+const CX=[
+{id:'plank',pt:'K',name:'平板支撑',tg:'腹横肌、腹直肌，整个核心的稳定',mat:1,ph:'保持|保持',
+ kf:[[fp(10.2),1.6,1.4],[fp(10.6),1.6,1.4]],
+ st:['前臂撑地，手肘在肩膀正下方，双手可以握拳或平放。','双脚向后伸直，脚尖着地，身体从头到脚跟成一条直线。','收紧腹部和臀部，想象把肚脐往脊柱方向收，正常呼吸。','保持到时间结束；动作一变形就停，不要硬撑。'],
+ ms:['塌腰，腰部发酸','屁股撅得太高','憋气','低头或抬头看前方'],ez:'膝盖着地，做跪姿平板支撑。',hd:'抬起一条腿或一只手；或者把时间加到 60 秒以上。'},
+{id:'sideplank',pt:'K',name:'侧平板',tg:'腹斜肌、腰方肌、臀中肌',mat:1,xf:[17.3,.095],ph:'手放回髋部|手臂上伸',
+ kf:[[spk(0),1.2,1.6],[spk(1),1.4,1.6]],
+ st:['侧躺，下面的手肘撑在肩膀正下方，前臂朝前。','双腿伸直叠在一起，上面的手放在髋部。','把髋部抬起，从头到脚成一条直线，保持。','能稳住时，上面的手臂向上伸直指向天花板，再慢慢放回。两侧都做。'],
+ ms:['髋部往下掉','身体向前或向后翻','撑地那侧的肩膀往耳朵方向耸'],ez:'下面的膝盖弯曲着地，只用膝盖和手肘支撑。',hd:'上面的腿抬离下面的腿，或者把时间加到 45 秒。'},
+{id:'deadbug',pt:'K',name:'死虫',tg:'腹横肌，练核心抗伸展，同时保护腰椎',sup:1,mat:1,ph:'收回|左手右腿伸展|收回|右手左腿伸展',
+ kf:[[db(0),1,.3],[db(1),1.4,.6],[db(0),1,.3],[db(2),1.4,.6]],
+ st:['仰卧，双臂向上伸直指向天花板，屈髋屈膝成 90 度，小腿与地面平行。','下背部轻轻压住地面。','呼气，一只手臂向头顶方向放低，同时对侧的腿向前伸直，都不碰地。','吸气收回，换另一侧。'],
+ ms:['伸腿时腰部离地拱起','动作太快','同一侧的手和脚一起动'],ez:'只动腿，手臂一直朝上。',hd:'伸展时停 3 秒，或双手握一瓶水。'},
+{id:'crunch',pt:'K',name:'卷腹',tg:'腹直肌，尤其是上半部分',sup:1,mat:1,ph:'放下|卷起',
+ kf:[[cr(90,88),1.3,.2],[cr(55,40),1,.8]],
+ st:['仰卧屈膝，双脚踩地，双手交叉放在胸前。','呼气，收紧腹部，把头、肩和上背卷离地面，下背部保持贴地。','顶端停 1 秒，感觉腹部在用力。','吸气，慢慢放回，头还没完全放松就开始下一次。'],
+ ms:['双手抱头往前拉脖子','靠甩的动作起身','卷得太高变成仰卧起坐，腰在代偿'],ez:'幅度小一点，只把肩膀抬离地面。',hd:'双手伸直放在头顶两侧，或在顶端停 3 秒。'},
+{id:'hollow',pt:'K',name:'空心支撑',tg:'整个身体前侧的核心力量，体操训练的基础',sup:1,mat:1,ph:'保持|保持',
+ kf:[[hw(72,165,1.77),1.4,1.6],[hw(75,161,1.75),1.4,1.6]],
+ st:['仰卧，双臂伸直放到头顶方向，双腿伸直并拢。','下背部压住地面，同时把肩膀、手臂和双腿抬离地面，身体像一根浅浅的香蕉。','保持 20–30 秒，正常呼吸。','腰离开地面就降低难度。'],
+ ms:['下背部离地','脚抬得太高，腹部没用上力','憋气'],ez:'屈膝，双手放在身体两侧。',hd:'保持姿势轻轻前后摇动。'},
+{id:'legover',pt:'K',name:'坐姿跨瓶',tg:'腹斜肌、下腹部和髋部屈肌，练核心控制',sup:1,mat:1,lin:1,prop:'bottle',ph:'左侧|抬腿越过|越过|右侧|抬腿越过|越过',
+ kf:[[sb(.05,.12,.26),.28,.15],[sb(.1,.3,.09),.24,0],[sb(.1,.3,-.09),.2,0],[sb(.05,.12,-.26),.24,.15],[sb(.1,.3,-.09),.28,0],[sb(.1,.3,.09),.2,0]],
+ st:['坐在垫子上，上身向后倾约 45 度，双手撑在臀部两侧稍后的位置。','双腿并拢、膝盖微弯抬离地面，在小腿正下方放一瓶水。','腹部收紧，双腿一起抬高越过水瓶，放到另一侧，脚不着地。','再越过水瓶回到起点，来回算一次，全程背部挺直。'],
+ ms:['弓背塌腰，靠后背硬撑','脚碰到地面或水瓶','动作太快，靠甩腿完成','耸肩，整个人挂在手臂上'],ez:'脚每次在两侧轻点一下地面；或换一个更矮的瓶子。',hd:'双手离开地面抱在胸前；或换更高的瓶子、把膝盖伸直。'},
+{id:'climber',pt:'K',name:'登山跑',tg:'核心稳定、髋部屈肌，还能把心率提上来',mat:1,lin:1,ph:'换腿|左膝向前|左膝向前|收回|换腿|右膝向前|右膝向前|收回',
+ kf:[[cl(0),.16,0],[cl(3),.16,0],[cl(1),.16,.06],[cl(3),.16,0],[cl(0),.16,0],[cl(4),.16,0],[cl(2),.16,.06],[cl(4),.16,0]],
+ st:['从俯卧撑的顶端开始，双手在肩膀正下方。','一条腿屈膝，把膝盖拉向胸口，再放回。','换另一条腿，交替进行，身体保持平直。','先慢后快，臀部不要上下起伏。'],
+ ms:['臀部抬得太高','肩膀跑到手的后面','脚尖在地上拖'],ez:'放慢速度，每次停 1 秒。',hd:'加快节奏，做 30 秒的间歇。'}
+];
+SX.push(...CX);
+const CK=['plank','sideplank','deadbug','crunch','hollow','legover','climber','birddog','kneetuck','bentraise','straightraise'];
+
+/* ---------- warm-up ---------- */
+const WS={P:[0,.97],a:[0,0,0],f:[0,.08,.12],fd:[.95,-.3,.15],kp:[1,0,.2],ep:[0,-1,0]};
+const ws=o=>Object.assign({},WS,o);
+const mk=k=>{const up=[.18,.48],dn=[0,.08];const L=k===1,R=k===2;
+ return ws({f:[[L?up[0]:0,L?up[1]:.08,.12],[R?up[0]:0,R?up[1]:.08,-.12]],fd:[L?[.9,-.45,0]:[.95,-.3,.15],R?[.9,-.45,0]:[.95,-.3,.15]],kp:[[1,0,.1],[1,0,.1]],
+  h:[R?[.26,1.1,.22]:L?[-.2,.92,.22]:[.03,.85,.24],L?[.26,1.1,-.22]:R?[-.2,.92,-.22]:[.03,.85,-.24]],ep:[[-.6,-1,.2],[-.6,-1,-.2]]})};
+const arc=th=>{const S=[0,1.393],r=.27,c=Math.cos(th*RD),sn=Math.sin(th*RD),d=Math.hypot(r,.46);const dx=r*c/d*.535,dy=r*sn/d*.535,dz=.46/d*.535;
+ return ws({h:[[S[0]+dx,S[1]+dy,.18+dz],[S[0]+dx,S[1]+dy,-.18-dz]],ep:[0,-1,0],f:[0,.08,.14]})};
+const CC=Object.assign({},BD);
+const cc=cow=>Object.assign({},CC,cow?{a:[86,64,52]}:{a:[64,92,112],P:[.45,.52]});
+const hc=th=>{const r=.065,x=r*Math.cos(th*RD),z=r*Math.sin(th*RD),P=[x,.95];return ws({P,pz:z,a:[-x*80,-x*40,0],h:[P[0]+.04,P[1]+.02,.21+z],hn:[NaN,NaN,NaN],ep:[-.4,0,1],f:[0,.08,.14],kp:[1,0,.25]})};
+const twh=(P,a,yw)=>{const r=Math.sin,q=Math.cos,a1=a[0]*RD,a2=a[1]*RD;const Nx=P[0]+.26*r(a1)+.22*r(a2),Ny=P[1]+.26*q(a1)+.22*q(a2)-.055,y=yw*RD;
+ const f=[q(y),0,r(y)],L=[-r(y),0,q(y)];return [[Nx+.5*f[0]+.1*L[0],Ny,.5*f[2]+.1*L[2]],[Nx+.5*f[0]-.1*L[0],Ny,.5*f[2]-.1*L[2]]]};
+const lt=(side,yw)=>{const st=side==='s',P=st?[0,.97]:[-.18,.57],a=st?[0,0,0]:[4,2,0],s=lg(P,a,st?null:side);s.h=twh(P,a,yw);s.yw=yw;s.ep=[0,-1,0];return s};
+const ring=(fn,n)=>Array.from({length:n},(_,i)=>[fn(i*360/n),.16,0]);
+const WX=[
+{id:'march',pt:'W',name:'原地踏步摆臂',tg:'全身热身，让心率和体温升起来',ph:'左膝抬起|落下|右膝抬起|落下',
+ kf:[[mk(1),.4,.05],[mk(0),.35,0],[mk(2),.4,.05],[mk(0),.35,0]],
+ st:['原地站立，挺胸，腹部微收。','左右腿交替抬膝，抬到舒服的高度，脚掌轻轻落地。','手臂弯曲约 90 度，跟腿反向前后摆动：抬左膝时右手在前。','持续 60 秒，节奏由慢到快。'],
+ ms:['弯腰驼背','落地太重','同手同脚'],ez:'只原地踏步，不把膝盖抬高。',hd:'换成低冲击的开合跳，或加快节奏。'},
+{id:'armcircle',pt:'W',name:'手臂绕环',tg:'肩关节和肩胛周围的肌肉',lin:1,ph:Array(12).fill('向前画圈').join('|'),
+ kf:ring(arc,12),
+ st:['双脚与肩同宽站立，双臂向两侧平举伸直。','以肩膀为中心，手臂向前画圈，先小圈再慢慢变大。','画 10 圈后换方向，向后再画 10 圈。','全程呼吸自然，速度均匀。'],
+ ms:['耸肩','手臂弯曲','画得太快，变成甩手臂'],ez:'画小圈，或者一次只做一只手臂。',hd:'放慢速度，把圈画到最大。'},
+{id:'catcow',pt:'W',name:'猫牛式',tg:'脊柱的灵活性，放松背部',mat:1,ph:'牛式 · 吸气|猫式 · 呼气',
+ kf:[[cc(1),2,.8],[cc(0),2,.8]],
+ st:['四点跪姿，手在肩膀正下方，膝盖在髋部正下方。','吸气，腰部慢慢下沉，抬头看前方，胸口向前打开（牛式）。','呼气，背部向上拱起，低头看肚脐，双手把地面推开（猫式）。','跟着呼吸慢慢交替，做 8 次。'],
+ ms:['动作太快','手肘弯曲','只动脖子，背部没动'],ez:'幅度小一点。',hd:'每个位置停 3 秒，配合深呼吸。'},
+{id:'hipcircle',pt:'W',name:'髋关节绕环',tg:'髋关节和下背部',lin:1,ph:Array(12).fill('髋部画圈').join('|'),
+ kf:ring(hc,12),
+ st:['双脚与肩同宽站立，双手叉腰，膝盖微屈。','髋部向前、向左、向后、向右画一个大圈。','上身尽量保持稳定，主要靠髋部移动。','顺时针 8 圈，再逆时针 8 圈。'],
+ ms:['上身跟着大幅晃动','膝盖锁死','速度太快'],ez:'画小圈。',hd:'放慢速度，把圈画得更大。'},
+{id:'warmsquat',pt:'W',name:'慢速深蹲',tg:'活动膝盖、髋部和脚踝',ph:'站起|慢慢蹲下',
+ kf:[[sq({}),2,.3],[sq({P:[-.14,.7],a:[20,24,10],h:[.55,1.15,.18],kp:[1,0,.32]}),3,1]],
+ st:['双脚与肩同宽，双手向前平举。','用 3 秒慢慢蹲下，蹲得比正式训练浅一些。','停 1 秒，再用 2 秒站起。','做 10 次，腿部微微发热就够了。'],
+ ms:['蹲得太快太深','膝盖内扣','脚跟离地'],ez:'双手扶着椅背做。',hd:'一组一组逐渐蹲到正常深度。'},
+{id:'lungetwist',pt:'W',name:'弓步加转体',tg:'髋部、大腿和上背部的转动',mat:1,ph:'站起|左腿弓步|向左转|转回|站起|右腿弓步|向右转|转回',
+ kf:[[lt('s',0),1,.3],[lt('r',0),1.2,.2],[lt('r',50),1,.6],[lt('r',0),1,.2],[lt('s',0),1.1,.3],[lt('l',0),1.2,.2],[lt('l',-50),1,.6],[lt('l',0),1,.2]],
+ st:['双脚并拢站立，双臂向前平举。','一条腿向前跨一大步，屈膝成弓步。','下身保持稳定，上身连同双臂转向前腿一侧，再转回正前方。','收腿站起，换另一条腿，每侧 5 次。'],
+ ms:['前膝向内扣','转体时骨盆跟着转','步子太小'],ez:'不做弓步，站着转体。',hd:'转到一侧停 2 秒，再把弓步压低。'}
+];
+SX.push(...WX);
+const WK=['march','armcircle','catcow','hipcircle','warmsquat','lungetwist','inclinepush'];
+
+EX.push(...SX);
+const PH={pushup:'推起|下放',decline:'推起|下放',diamond:'推起|下放',superman:'放下|抬起',angel:'回到身侧|展开|画到头顶|画回',birddog:'还原|伸展|还原|换边伸展',
+ tablerow:'放下|拉起',doorrow:'放回|拉近',squat:'站起|蹲下',lunge:'站起|右腿后撤|站起|左腿后撤',bulgarian:'站起|蹲下',bridge:'放下|推起',wallsit:'准备|静蹲保持',calf:'放下|踮起'};
+EX.forEach(e=>{if(PH[e.id])e.ph=PH[e.id]});
+/* shoulder girdle: [elevation (+ = toward ears), protraction (+ = forward)] per keyframe */
+const PUSHSG=[[-.012,.03],[-.012,-.03]],ROWSG=[[-.005,.025],[-.025,-.04]],PULLSG=[[-.01,0],[-.03,-.035]],UPSG=[[.035,0],[.015,0]];
+const SG={plank:[[-.012,.025],[-.012,.025]],climber:Array(8).fill(PUSHSG[0]),pushup:PUSHSG,decline:PUSHSG,diamond:PUSHSG,wallpush:PUSHSG,inclinepush:PUSHSG,kneepush:PUSHSG,unevenpush:PUSHSG,onearmpush:PUSHSG,
+ tablerow:ROWSG,doorrow:ROWSG,hang:[[.05,0],[-.02,-.01]],halfpull:PULLSG,pullup:PULLSG,narrowpull:PULLSG,assistonearm:PULLSG,
+ superman:[[-.01,0],[-.022,-.03]],ytw:[[-.02,-.03],[-.02,-.035],[-.025,-.04]],angel:[[-.015,-.01],[-.015,-.025],[-.005,-.02],[-.015,-.025]],
+ pike:UPSG,elevpike:UPSG,wallhold:[[.04,0],[.03,0]],halfhspu:UPSG,wallhspu:UPSG,fullbridge:[[-.01,0],[.03,0]]};
+const UPW=['pike','elevpike','wallhold','halfhspu','wallhspu','fullbridge'];
+const SC={
+ push:['沉肩要点','肩膀远离耳朵，脖子拉长。下放时两侧肩胛骨向脊柱靠拢，推到顶端再把肩胛向两侧推开一点，上背微微鼓起。'],
+ pull:['沉肩要点','先把肩膀往下、往后收，再屈肘发力。拉到顶端肩膀仍然离耳朵远，不要缩脖子。'],
+ hang:['沉肩要点','完全放松挂着时，肩膀会贴到耳朵边；用背部把肩膀往下拉开、远离耳朵，这就是沉肩。'],
+ prone:['沉肩要点','抬起手臂时肩胛骨向下、向脊柱方向收。肩膀往耳朵靠，说明手臂抬得太高或太用力。'],
+ bird:['沉肩要点','撑地的手把地面推开，伸出去的手臂往前送，但肩膀不要往耳朵靠。'],
+ legs:['沉肩要点','双手前平举或叉腰时，肩膀放松下沉。腿越用力越容易耸肩憋气，注意保持脖子放松。'],
+ floor:['沉肩要点','肩膀平放在地上、往下沉，双手压地时不要耸肩借力。'],
+ core:['沉肩要点','手肘或手掌把地面推开，肩膀远离耳朵，上背不要往下塌。'],
+ side:['沉肩要点','撑地那一侧的肩膀往下沉、远离耳朵，手肘把地面推开，不要整个人挂在肩膀上。'],
+ warm:['沉肩要点','摆臂或画圈时肩膀放松下沉，不要耸到耳朵边。'],
+ seat:['沉肩要点','双手只是辅助支撑，肩膀往下沉、胸口打开，不要耸肩把身体挂在手臂上。'],
+ curl:['沉肩要点','肩膀和脖子放松，用腹部带动身体卷起，不要用脖子或耸肩发力。'],
+ sitb:['沉肩要点','双手撑地推起时，把肩膀往下、往后打开，胸口朝上，脖子放松。'],
+ over:['顶肩要点','手臂在头顶撑住体重时反过来要"顶肩"：手臂伸直，把肩膀往耳朵方向用力推，身体顶高。肩膀塌下去才是错误。']};
+const SCM={warm:['march','armcircle'],seat:['legover'],core:['plank','climber'],side:['sideplank'],curl:['deadbug','crunch','hollow'],push:['pushup','decline','diamond','wallpush','inclinepush','kneepush','unevenpush','onearmpush'],pull:['tablerow','doorrow','halfpull','pullup','narrowpull','assistonearm'],
+ hang:['hang','hangknee','hangleg'],prone:['superman','ytw','angel'],bird:['birddog','catcow'],legs:['hipcircle','warmsquat','lungetwist','squat','lunge','bulgarian','wallsit','calf','chairsquat','halfsquat','narrowsquat','unevensquat','assistpistol','pistol'],
+ floor:['bridge','singlebridge','kneetuck','bentraise','straightraise'],sitb:['straightbridge'],over:UPW};
+Object.entries(SCM).forEach(([k,l])=>l.forEach(id=>{const e=EX.find(x=>x.id===id);if(e)e.sc=SC[k]}));
+EX.forEach(e=>{e.over=UPW.includes(e.id)});
+const FAM=[
+ {id:'push',name:'俯卧撑',full:'俯卧撑系列',st:['wallpush','inclinepush','kneepush','pushup','diamond','unevenpush','onearmpush'],tip:'从墙壁开始，一级一级把身体放低、把重量集中到一只手上。'},
+ {id:'squat',name:'深蹲',full:'深蹲系列',st:['chairsquat','halfsquat','squat','narrowsquat','unevensquat','assistpistol','pistol'],tip:'先把双腿深蹲练扎实，再逐步把重量转到一条腿上。'},
+ {id:'pull',name:'引体',full:'引体系列',st:['doorrow','tablerow','hang','halfpull','pullup','narrowpull','assistonearm'],tip:'没有单杠就先练前两级。从悬垂开始需要单杠，门框单杠要装牢、先用力拉一拉试试。'},
+ {id:'leg',name:'举腿',full:'举腿系列',st:['kneetuck','bentraise','straightraise','hangknee','hangleg'],tip:'前三级在垫子上就能练；后两级需要单杠。'},
+ {id:'bridge',name:'桥',full:'桥系列',st:['bridge','singlebridge','straightbridge','fullbridge'],tip:'桥练的是身体后侧。完整桥对肩和腰的柔韧要求高，不要急。'},
+ {id:'hs',name:'倒立撑',full:'倒立撑系列',st:['pike','elevpike','wallhold','halfhspu','wallhspu'],tip:'能做 15 次派克俯卧撑再开始倒立。高血压、青光眼等眼部问题，先问医生再倒立。'}
+];
+const UP={pushup:'3 组 × 20 次，动作不变形',diamond:'3 组 × 15 次',squat:'3 组 × 30 次',doorrow:'3 组 × 15 次',tablerow:'直腿版 3 组 × 15 次',bridge:'3 组 × 25 次，顶端停 2 秒'};
+
+/* normalise keyframes: every side value becomes [left,right] */
+const two=(v,d)=>{v=v||d;return Array.isArray(v[0])?[v[0].slice(),v[1].slice()]:[v.slice(),[v[0],v[1],-v[2]]]};
+const NN=[NaN,NaN,NaN];
+const norm=s=>({P:s.P.slice(),a:s.a.slice(),h:two(s.h),f:two(s.f),ep:two(s.ep,[-1,0,.3]),kp:two(s.kp,[1,0,.2]),fd:two(s.fd,[1,-.35,0]),hd:two(s.hd,NN),hn:two(s.hn,NN),fa:s.fa?s.fa.slice():[NaN,NaN],pz:s.pz||0,yw:s.yw||0});
+EX.forEach(e=>{e.K=e.kf.map((k,i)=>{const s=norm(k[0]);s.sg=(SG[e.id]&&SG[e.id][i]||[-.012,0]).slice();s.sga=SG[e.id]?0:1;return {s,d:k[1],h:k[2],l:k[3]||''}});e.T=e.K.reduce((t,k)=>t+k.d+k.h,0)});
+const mix=(A,B,u)=>Array.isArray(A)?A.map((x,i)=>mix(x,B[i],u)):typeof A==='number'?A+(B-A)*u:Object.fromEntries(Object.keys(A).map(k=>[k,mix(A[k],B[k],u)]));
+const ease=u=>u*u*u*(u*(u*6-15)+10);
+const at=(e,t)=>{t=((t%e.T)+e.T)%e.T;const n=e.K.length;
+ for(let j=1;j<=n;j++){const A=e.K[j-1],B=e.K[j%n];if(t<B.d)return {s:mix(A.s,B.s,e.lin?t/B.d:ease(t/B.d)),l:B.l,k:j%n};t-=B.d;if(t<B.h)return {s:B.s,l:B.l,k:j%n};t-=B.h}
+ return {s:e.K[0].s,l:e.K[0].l,k:0}};
+
+/* ---------- page text ---------- */
+const EXM=Object.fromEntries(EX.map(e=>[e.id,e]));
+let cur=EX[0],fam=null,tab='C';
+const tabs=$('#tabs'),chips=$('#chips'),strip=$('#strip');
+const TABS=[['W','热身'],['C','胸'],['B','背'],['K','核心'],['L','腿'],['S','进阶']];
+const center=(box,el)=>{if(el&&box.scrollWidth>box.clientWidth)box.scrollLeft=el.offsetLeft-box.offsetLeft-box.clientWidth/2+el.offsetWidth/2};
+const drawTabs=()=>{tabs.innerHTML=TABS.map(t=>`<button type="button" role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('');
+ chips.innerHTML=tab==='S'?FAM.map(f=>`<button class="pk" type="button" data-f="${f.id}" aria-pressed="${f.id===fam}">${esc(f.name)}</button>`).join('')
+  :(tab==='K'?CK.map(id=>EXM[id]):tab==='W'?WK.map(id=>EXM[id]):EX.filter(e=>e.pt===tab)).map(e=>`<button class="pk" type="button" data-x="${e.id}" aria-pressed="${!fam&&e.id===cur.id}">${esc(e.name)}</button>`).join('');
+ center(chips,chips.querySelector('[aria-pressed=true]'));strip.hidden=!(fam&&tab==='S')};
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){tab=b.dataset.t;drawTabs()}});
+const det=e=>{let h=`<h2>${esc(e.name)}${e.need?`<span class="need">${esc(e.need)}</span>`:''}</h2>`;
+ const F=fam&&FAM.find(f=>f.id===fam),k=F?F.st.indexOf(e.id):-1;
+ if(k>=0)h+=`<p class="lvl">${esc(F.full)} · 第 ${k+1} / ${F.st.length} 级</p>`;
+ h+=`<p class="tg">练到：${esc(e.tg)}</p>${e.sc?`<div class="scue"><b>${esc(e.sc[0])}</b>${esc(e.sc[1])}</div>`:''}<h4>怎么做</h4><ol>${e.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h4>常见错误</h4><ul>${e.ms.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+ if(k>=0){const up=e.up||UP[e.id]||'';
+  h+=`<div class="upg"><b>升级标准</b>${esc(up)}</div><div class="lv"><div>${k>0?`<b>上一级</b><button type="button" class="nx" data-s="${F.st[k-1]}">${esc(EXM[F.st[k-1]].name)}</button>`:'<b>上一级</b>这是第一级'}</div><div>${k<F.st.length-1?`<b>下一级</b><button type="button" class="nx" data-s="${F.st[k+1]}">${esc(EXM[F.st[k+1]].name)}</button>`:'<b>下一级</b>这是最高一级'}</div></div>`}
+ else if(e.ez)h+=`<div class="lv"><div><b>简单版</b>${esc(e.ez)}</div><div><b>进阶版</b>${esc(e.hd)}</div></div>`;
+ $('#det').innerHTML=h};
+const drawStrip=()=>{const F=fam&&FAM.find(f=>f.id===fam);strip.hidden=!F||tab!=='S';if(!F)return;
+ strip.innerHTML=`<p>${esc(F.tip)}</p><div>${F.st.map((id,i)=>`<button class="sp" type="button" data-s="${id}" aria-pressed="${id===cur.id}"><i>${i+1}</i>${esc(EXM[id].name)}</button>`).join('')}</div>`;const sd=strip.querySelector('div');if(sd)center(sd,sd.querySelector('[aria-pressed=true]'))};
+let onPick=()=>{};
+const pick=(id,f)=>{const e=EXM[id];if(!e)return;cur=e;fam=f||null;$('#cv').setAttribute('aria-label','3D 动作示范：'+e.name);
+ tab=fam?'S':(tab==='K'&&CK.includes(id))?'K':(tab==='W'&&WK.includes(id))?'W':(e.pt||(CK.includes(id)?'K':WK.includes(id)?'W':'S'));drawTabs();drawStrip();det(e);onPick(e);try{localStorage.setItem('bw-ex',JSON.stringify({id,f:fam}))}catch(err){}};
+chips.addEventListener('click',ev=>{const b=ev.target.closest('.pk');if(!b)return;
+ if(b.dataset.f){const F=FAM.find(f=>f.id===b.dataset.f);pick(F.st.includes(cur.id)?cur.id:F.st[0],F.id)}else pick(b.dataset.x)});
+strip.addEventListener('click',ev=>{const b=ev.target.closest('.sp');if(b)pick(b.dataset.s,fam)});
+$('#det').addEventListener('click',ev=>{const b=ev.target.closest('.nx');if(b)pick(b.dataset.s,fam)});
+
+$('#series').innerHTML=FAM.map(F=>`<div class="sr"><h3>${esc(F.full)}</h3><p class="note">${esc(F.tip)}</p><ol>${F.st.map(id=>{const e=EXM[id];
+ return `<li><a href="#stage" data-s="${id}" data-f="${F.id}">${esc(e.name)}</a>${e.need?` <span class="nd">${esc(e.need.replace('需要',''))}</span>`:''}<small>升级：${esc(e.up||UP[id]||'')}</small></li>`}).join('')}</ol></div>`).join('');
+$('#series').addEventListener('click',ev=>{const a=ev.target.closest('a[data-s]');if(a){ev.preventDefault();pick(a.dataset.s,a.dataset.f);$('#stage').scrollIntoView({behavior:'smooth'})}});
+
+const step=(el,a)=>{const mx=Math.max(...a.map(r=>r[1]));$(el).innerHTML=a.map(r=>`<div class="st">${r[4]?`<button type="button" class="wx" data-x="${r[4]}"><span aria-hidden="true">▶</span>${esc(r[0])}</button>`:`<b>${esc(r[0])}</b>`}<div class="bt"><div class="bar" style="width:${Math.round(r[1]/mx*100)}px"></div>${esc(r[2])}</div><p>${esc(r[3])}</p></div>`).join('')};
+step('#warmL',[
+ ['原地踏步摆臂',60,'60 秒','膝盖抬到舒服的高度，手臂前后大幅摆动。体力好可以换成低冲击的开合跳。','march'],
+ ['手臂绕环',30,'前后各 10 次','手臂伸直，先小圈再大圈，肩膀放松不要耸。','armcircle'],
+ ['猫牛式',40,'8 次','四点跪姿，吸气塌腰抬头，呼气拱背低头，慢慢做。','catcow'],
+ ['髋关节绕环',30,'每侧 8 次','双手叉腰，髋部画大圈，先顺时针再逆时针。','hipcircle'],
+ ['慢速深蹲',50,'10 次','比正式训练更浅、更慢，把膝盖和髋部活动开。','warmsquat'],
+ ['弓步加转体',50,'每侧 5 次','向前弓步，上身转向前腿一侧，再回到站立。','lungetwist'],
+ ['上斜俯卧撑',30,'8 次','手撑桌沿，轻松做几次，让肩膀和手腕准备好。','inclinepush']]);
+$('#warmL').addEventListener('click',ev=>{const b=ev.target.closest('.wx');if(b){pick(b.dataset.x);$('#stage').scrollIntoView({behavior:'smooth'})}});
+step('#coolL',[
+ ['门框胸部拉伸',60,'每侧 30 秒','前臂贴住门框，肘部和肩同高，身体慢慢向前转，感觉胸口被拉开。'],
+ ['婴儿式',45,'30–45 秒','跪坐，臀部坐向脚跟，双臂向前伸直贴地，拉伸背部两侧。'],
+ ['站姿大腿前侧',60,'每侧 30 秒','扶墙，一手抓住同侧脚踝拉向臀部，膝盖朝下，不要往外撇。'],
+ ['坐姿大腿后侧',30,'30 秒','坐地，一条腿伸直，从髋部向前俯身，背部保持平直。'],
+ ['4 字臀部拉伸',60,'每侧 30 秒','仰卧，一侧脚踝放到另一侧膝盖上，抱住下面那条腿拉向胸口。'],
+ ['靠墙小腿拉伸',60,'每侧 30 秒','双手扶墙，后腿伸直、脚跟踩地，身体前倾。'],
+ ['深呼吸',30,'5 次','用鼻子慢慢吸气 4 秒，用嘴呼气 6 秒，让心率降下来。']]);
+
+/* ---------- plan + checklist ---------- */
+const nm=id=>EX.find(e=>e.id===id).name;
+const PLAN={A:{t:'A 日 · 约 40 分钟',l:[['pushup','3 组 × 6–12 次'],['superman','3 组 × 10 次，顶端停 2 秒'],['squat','3 组 × 12–20 次'],['ytw','2 组，每个字母 8 次'],['lunge','3 组 × 每侧 8–12 次'],['bridge','3 组 × 12–20 次'],['plank','3 组 × 30–60 秒'],['deadbug','2 组 × 每侧 8 次'],['crunch','2 组 × 15–20 次']]},
+ B:{t:'B 日 · 约 45 分钟',l:[['decline','3 组 × 6–12 次，或钻石俯卧撑'],['tablerow','3 组 × 6–12 次；没有合适的桌子就做门框划船 3 组 × 10–15 次，都没有就做超人式'],['bulgarian','3 组 × 每侧 8–12 次'],['angel','2 组 × 8–12 次'],['birddog','2 组 × 每侧 8 次'],['wallsit','2 组 × 30–60 秒'],['calf','2 组 × 15–25 次'],['sideplank','每侧 2 组 × 20–40 秒'],['hollow','2 组 × 20–30 秒'],['climber','2 组 × 30 秒']]}};
+const W=[['一','A'],['二','休'],['三','B'],['四','休'],['五','A'],['六','散步'],['日','休']];
+$('#week').innerHTML=W.map(w=>`<div class="${w[1]==='A'||w[1]==='B'?'on':''}">周${w[0]}<b>${w[1]}</b></div>`).join('');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const KEY='bw-check';
+let ck={};
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');ck=o.d===today()?o.c||{}:{}}catch(e){ck={}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({d:today(),c:ck}))}catch(e){}};
+const days=()=>{$('#days').innerHTML=['A','B'].map(k=>`<div><h3>${PLAN[k].t}</h3>${PLAN[k].l.map(r=>{const id=k+'-'+r[0],on=!!ck[id];return `<label class="chk${on?' done':''}"><input type="checkbox" id="c-${id}" data-k="${id}"${on?' checked':''}><div><a href="#stage" data-x="${r[0]}">${esc(nm(r[0]))}</a><span>${esc(r[1])}</span></div></label>`}).join('')}</div>`).join('')};
+load();days();
+$('#days').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)ck[k]=1;else delete ck[k];save();e.target.closest('.chk').classList.toggle('done',e.target.checked)});
+$('#days').addEventListener('click',e=>{const a=e.target.closest('a[data-x]');if(a){e.preventDefault();pick(a.dataset.x);$('#stage').scrollIntoView({behavior:'smooth'})}});
+$('#clr').addEventListener('click',()=>{ck={};save();days()});
+
+/* ---------- timer ---------- */
+const PRE=[['组间休息 60 秒',0,60,1],['组间休息 90 秒',0,90,1],['静蹲 45 秒',45,0,1],['间歇 40/20 × 8',40,20,8]];
+$('#pre').innerHTML=PRE.map((p,i)=>`<button type="button" data-p="${i}">${p[0]}</button>`).join('');
+const tw=$('#tw'),trI=$('#tr'),tn=$('#tn');
+try{const s=JSON.parse(localStorage.getItem('bw-timer')||'null');if(s){tw.value=s[0];trI.value=s[1];tn.value=s[2]}}catch(e){}
+let ph=[],pi=0,left=0,run=false,end=0,iv=null,ac=null,lastB=-1,N=1;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const show=lab=>{const p=ph[pi];$('#tm').textContent=fmt(left);const el=$('#ph');
+ if(lab){el.textContent=lab;el.className='ph';$('#pb').style.width='100%';return}
+ el.textContent=(p.t==='w'?'练习':'休息')+(N>1?` · 第 ${p.i+1}/${N} 轮`:'');el.className='ph'+(p.t==='w'?' w':'');
+ $('#pb').style.width=Math.round((1-left/p.s)*100)+'%'};
+const build=()=>{const w=Math.max(0,+tw.value||0),r=Math.max(0,+trI.value||0);N=Math.max(1,Math.min(30,+tn.value||1));ph=[];
+ for(let i=0;i<N;i++){if(w>0)ph.push({t:'w',s:w,i});if(r>0&&!(w>0&&i===N-1))ph.push({t:'r',s:r,i})}
+ if(!ph.length)ph=[{t:'r',s:60,i:0}];pi=0;left=ph[0].s;lastB=-1;
+ try{localStorage.setItem('bw-timer',JSON.stringify([tw.value,trI.value,tn.value]))}catch(e){}show()};
+const beep=(f,d)=>{if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const stop=()=>{run=false;clearInterval(iv);$('#go').textContent='开始'};
+const tick=()=>{left=(end-Date.now())/1000;const c=Math.ceil(left);
+ if(c<=3&&c>0&&c!==lastB){lastB=c;beep(660,.12)}
+ if(left<=0){beep(990,.4);pi++;lastB=-1;
+  if(pi>=ph.length){stop();pi=ph.length-1;left=0;show('完成');pi=0;left=ph[0].s;return}
+  left=ph[pi].s;end=Date.now()+left*1000}
+ show()};
+$('#go').addEventListener('click',()=>{
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){ac=null}
+ if(run){stop();return}
+ if($('#ph').textContent==='完成')build();
+ run=true;end=Date.now()+left*1000;$('#go').textContent='暂停';iv=setInterval(tick,200)});
+$('#rs').addEventListener('click',()=>{stop();build()});
+[tw,trI,tn].forEach(x=>x.addEventListener('change',()=>{stop();build()}));
+$('#pre').addEventListener('click',e=>{const i=e.target.dataset.p;if(i===undefined)return;const p=PRE[i];tw.value=p[1];trI.value=p[2];tn.value=p[3];stop();build()});
+build();
+
+/* ---------- 3D ---------- */
+const start3d=()=>{
+ const T=window.THREE;
+ const cv=$('#cv'),view=$('#view');
+ let R;
+ try{R=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(err){$('#msg').textContent='这台设备的浏览器打不开 3D 画面。动作要领和计划仍然可以照着练。';return}
+ $('#msg').remove();
+ R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ if('outputEncoding' in R)R.outputEncoding=T.sRGBEncoding;
+ const S=new T.Scene();S.background=new T.Color(0x24242a);S.fog=new T.Fog(0x24242a,7,14);
+ const cam=new T.PerspectiveCamera(38,1,.05,50);
+ const ctl=new T.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=1.2;ctl.maxDistance=7;ctl.maxPolarAngle=1.53;
+ S.add(new T.HemisphereLight(0xffffff,0x3a3a44,.75));
+ const sun=new T.DirectionalLight(0xffffff,.95);sun.position.set(2.5,5,3.5);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:15});S.add(sun);
+ const fill=new T.DirectionalLight(0xffd9c8,.3);fill.position.set(-3,2,-2);S.add(fill);
+ const M=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r==null?.75:r,metalness:m||0});
+ const floor=new T.Mesh(new T.PlaneGeometry(30,30),M(0x34343b,.95));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+ const grid=new T.GridHelper(12,24,0x4a4a54,0x3e3e46);grid.position.y=.002;S.add(grid);
+ const box=(w,h,d,x,y,z,m,g)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(g||S).add(o);return o};
+ const mat=box(2.0,.008,.64,.6,.004,0,M(0x2f6f73,.9));mat.castShadow=false;
+ const WOOD=M(0x9a6a3c,.7),WALL=M(0x55555f,.9),CH=M(0x3d5a80,.6),STEEL=M(0xb8bcc4,.35,.7),BOOK=M(0x8a3b2e,.8);
+ let props=new T.Group();S.add(props);
+ const chair=(x0,x1,bx,g)=>{const cx=(x0+x1)/2,w=x1-x0;box(w,.05,.46,cx,.425,0,CH,g);
+  [[x0+.03,-.2],[x0+.03,.2],[x1-.03,-.2],[x1-.03,.2]].forEach(p=>box(.04,.4,.04,p[0],.2,p[1],CH,g));box(.04,.5,.46,bx,.7,0,CH,g)};
+ const PROPS={
+  chairF:g=>chair(-.22,.22,-.21,g),
+  chairB:g=>chair(-.8,-.36,-.79,g),
+  chairH:g=>{chair(1.02,1.46,1.45,g);box(.1,2.4,2.4,1.56,1.2,0,WALL,g)},
+  chairS:g=>chair(.4,.84,.41,g),
+  table:g=>{box(1.1,.04,1.0,1.58,.72,0,WOOD,g);[[1.08,-.46],[1.08,.46],[2.08,-.46],[2.08,.46]].forEach(p=>box(.05,.7,.05,p[0],.35,p[1],WOOD,g))},
+  door:g=>{box(.1,2.1,.1,.31,1.05,0,WOOD,g);box(.1,2.1,.1,.31,1.05,-1.0,WOOD,g);box(.1,.1,1.1,.31,2.15,-.5,WOOD,g)},
+  wall:g=>{box(.12,2.4,2.4,-.2,1.2,0,WALL,g)},
+  wallF:g=>{box(.1,2.4,2.4,.98,1.2,0,WALL,g)},
+  wallH:g=>{box(.12,2.4,2.4,-.06,1.2,0,WALL,g)},
+  book:g=>{box(.26,.14,.2,1.27,.07,.3,BOOK,g)},
+  step:g=>{box(.32,.14,.18,.05,.07,-.17,BOOK,g)},
+  bottle:g=>{const b=new T.Mesh(new T.CylinderGeometry(.036,.036,.2,20),new T.MeshStandardMaterial({color:0x7cc4f0,roughness:.15,transparent:true,opacity:.75}));b.position.set(.1,.1,0);b.castShadow=true;g.add(b);
+   const c=new T.Mesh(new T.CylinderGeometry(.018,.022,.04,14),M(0x2a6fd6,.5));c.position.set(.1,.22,0);g.add(c)},
+  pole:g=>{box(.08,2.2,.08,.19,1.1,.47,WOOD,g)},
+  bar:g=>{const b=new T.Mesh(new T.CylinderGeometry(.018,.018,1.3,16),STEEL);b.rotation.x=Math.PI/2;b.position.set(0,2.15,0);b.castShadow=true;g.add(b);
+   box(.12,2.32,.1,0,1.16,.7,WOOD,g);box(.12,2.32,.1,0,1.16,-.7,WOOD,g);box(.12,.1,1.5,0,2.37,0,WOOD,g)}};
+
+ /* figure */
+ const SK=M(0xd29a74,.6),SH=M(0xe2432a,.7),SO=M(0x23232a,.8),SE=M(0xf4f4f4,.5),HA=M(0x2a1f1a,.8),SC=M(0xe9e6e0,.8),EY=M(0x1a1412,.4);
+ const fig=new T.Group();S.add(fig);
+ const UP=new T.Vector3(0,1,0),XA=new T.Vector3(1,0,0),ZA=new T.Vector3(0,0,1);
+ const add=(g,m)=>{const o=new T.Mesh(g,m);o.castShadow=true;fig.add(o);return o};
+ const cyl=(rb,rt,m)=>add(new T.CylinderGeometry(rt,rb,1,18),m);
+ const sph=(r,m)=>add(new T.SphereGeometry(r,22,16),m);
+ const ell=m=>add(new T.SphereGeometry(1,28,18),m);
+ const V=(x,y,z)=>new T.Vector3(x,y,z);
+ const place=(o,a,b)=>{const d=b.clone().sub(a),L=d.length()||1e-4;o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,d.divideScalar(L));o.scale.set(1,L,1)};
+ const m4=new T.Matrix4();
+ const orient=(o,f,u)=>{const l=f.clone().cross(u).normalize(),u2=l.clone().cross(f).normalize();m4.makeBasis(f.clone().normalize(),u2,l);o.quaternion.setFromRotationMatrix(m4)};
+ const P={chest:ell(SH),abd:ell(SH),pel:ell(SO),band:ell(SO),neck:cyl(.05,.045,SK),collar:cyl(.07,.062,SH),head:sph(.105,SK),hair:ell(HA),nose:sph(.02,SK),
+  eyes:[0,1].map(()=>sph(.012,EY)),ears:[0,1].map(()=>ell(SK)),sides:[0,1].map(()=>({trap:ell(SH),scap:ell(SH),brg:ell(SH),
+  sho:sph(.064,SH),slv:cyl(.06,.055,SH),ua:cyl(.046,.038,SK),elb:sph(.039,SK),fa:cyl(.036,.028,SK),wr:sph(.029,SK),hand:ell(SK),thumb:ell(SK),
+  hip:sph(.08,SO),sts:cyl(.086,.074,SO),th:cyl(.068,.052,SK),kn:sph(.05,SK),sh:cyl(.05,.036,SK),sock:cyl(.04,.038,SC),shoe:add(new T.BoxGeometry(1,1,1),SE),sole:add(new T.BoxGeometry(1,1,1),SO)}))};
+ const uA=a=>V(Math.sin(a*RD),Math.cos(a*RD),0),fA=(a,s)=>V(Math.cos(a*RD)*s,-Math.sin(a*RD)*s,0);
+ const ik=(Sp,Tg,L1,L2,pole)=>{const d=Tg.clone().sub(Sp);let D=d.length();const dir=D>1e-6?d.divideScalar(D):V(0,-1,0);
+  D=Math.min(Math.max(D,Math.abs(L1-L2)+.01),L1+L2-.002);const a=(L1*L1-L2*L2+D*D)/(2*D),h=Math.sqrt(Math.max(0,L1*L1-a*a));
+  const b=pole.clone().addScaledVector(dir,-pole.dot(dir));if(b.lengthSq()<1e-8)b.set(0,0,1);b.normalize();
+  return [Sp.clone().addScaledVector(dir,a).addScaledVector(b,h),Sp.clone().addScaledVector(dir,D)]};
+ const ok3=v=>Number.isFinite(v[0])&&Number.isFinite(v[1])&&Number.isFinite(v[2]);
+ let wrong=false;
+ const solve=(s,sup,ov)=>{const sgE=wrong?(ov?-.035:.055):s.sg[0],sgP=s.sg[1];const sg=sup?-1:1,Pv=V(s.P[0],s.P[1],s.pz),u1=uA(s.a[0]),f1=fA(s.a[0],sg);let u2=uA(s.a[1]),u3=uA(s.a[2]),f2=fA(s.a[1],sg),f3=fA(s.a[2],sg),L=V(0,0,1);
+  const C=Pv.clone().addScaledVector(u1,.26);let Nk=C.clone().addScaledVector(u2,.22),Hd=Nk.clone().addScaledVector(u3,.15).addScaledVector(f3,.015);
+  if(s.yw){const q=new T.Quaternion().setFromAxisAngle(u1,-s.yw*RD);Nk=C.clone().add(Nk.clone().sub(C).applyQuaternion(q));Hd=C.clone().add(Hd.clone().sub(C).applyQuaternion(q));
+   [u2,u3,f2,f3,L].forEach(v=>v.applyQuaternion(q))}
+  const J={P:Pv,C,N:Nk,H:Hd,u1,u2,u3,f1,f2,f3,L,s:[]};
+  for(let i=0;i<2;i++){const z=i?-1:1;
+   const sh=Nk.clone().addScaledVector(u2,-.045+sgE).addScaledVector(f2,sgP).addScaledVector(L,.18*z),hp=Pv.clone().addScaledVector(u1,-.07).add(V(0,0,.095*z));
+   if(s.sga&&!wrong){const dv=V(...s.h[i]).sub(sh).normalize(),rz=Math.max(0,dv.dot(u2)),fw=Math.max(0,dv.dot(f2));sh.addScaledVector(u2,.026*rz*rz).addScaledVector(f2,.012*fw)}
+   const [E,Wr]=ik(sh,V(...s.h[i]),.29,.26,V(...s.ep[i]));
+   let At=V(...s.f[i]);const fa=s.fa[i];
+   if(Number.isFinite(fa))At=hp.clone().add(V(Math.cos(fa*RD)*.855,Math.sin(fa*RD)*.855,.005*z));
+   const [K,A]=ik(hp,At,.43,.43,V(...s.kp[i]));
+   J.s.push({sh,E,W:Wr,hp,K,A,fd:V(...s.fd[i]).normalize(),hd:ok3(s.hd[i])?V(...s.hd[i]).normalize():null,hn:ok3(s.hn[i])?V(...s.hn[i]):null})}
+  return J};
+ let clock=0,noFloor=false;
+ const HL=M(0x34b3a6,.7),BAD=M(0xf5a524,.7);
+ const gap=[0,1].map(()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(6),3));const l=new T.Line(g,new T.LineBasicMaterial({color:0x6ee7b7,depthTest:false,transparent:true}));l.renderOrder=5;fig.add(l);return l});
+ let hl=true;
+ const paint=()=>{P.sides.forEach(p=>{p.trap.material=p.scap.material=hl?(wrong?BAD:HL):SH});gap.forEach(l=>{l.visible=hl;l.material.color.set(wrong?0xffc266:0x8ef0d0);l.material.opacity=.7})};
+ const warnEl=$('#warn');
+ const updWarn=()=>{warnEl.hidden=!wrong;warnEl.textContent=wrong?(cur.over?'错误示范：塌肩':'错误示范：耸肩'):''};
+ const hb=$('#shl'),wb=$('#shw');hb.setAttribute('aria-pressed','true');
+ hb.addEventListener('click',()=>{hl=!hl;hb.setAttribute('aria-pressed',hl);paint()});
+ wb.addEventListener('click',()=>{wrong=!wrong;wb.setAttribute('aria-pressed',wrong);wb.textContent=wrong?'看正确':'对比耸肩';paint();updWarn()});
+ paint();
+ const pose=J=>{const br=1+.012*Math.sin(clock*2.3);
+  P.chest.position.copy(J.C).addScaledVector(J.u2,.1);orient(P.chest,J.f2,J.u2);P.chest.scale.set(.12*br,.17,.2*(1+(br-1)*.6));
+  P.abd.position.copy(J.P).addScaledVector(J.u1,.13);orient(P.abd,J.f1,J.u1);P.abd.scale.set(.105,.15,.165);
+  P.pel.position.copy(J.P).addScaledVector(J.u1,-.03);orient(P.pel,J.f1,J.u1);P.pel.scale.set(.115,.11,.18);
+  P.band.position.copy(J.P).addScaledVector(J.u1,.045);orient(P.band,J.f1,J.u1);P.band.scale.set(.118,.025,.176);
+  const nb=J.N.clone().addScaledVector(J.u2,-.03),nt=J.H.clone().addScaledVector(J.u3,-.07);
+  place(P.neck,nb,nt);place(P.collar,nb.clone().addScaledVector(J.u2,-.02),nb.clone().addScaledVector(J.u2,.015));
+  P.head.position.copy(J.H);
+  P.hair.position.copy(J.H).addScaledVector(J.u3,.02).addScaledVector(J.f3,-.025);orient(P.hair,J.f3,J.u3);P.hair.scale.set(.102,.1,.112);
+  P.nose.position.copy(J.H).addScaledVector(J.f3,.1).addScaledVector(J.u3,-.01);
+  [1,-1].forEach((z,i)=>{P.eyes[i].position.copy(J.H).addScaledVector(J.f3,.092).addScaledVector(J.u3,.025).add(J.L.clone().multiplyScalar(.036*z));
+   P.ears[i].position.copy(J.H).addScaledVector(J.f3,-.005).add(J.L.clone().multiplyScalar(.103*z));orient(P.ears[i],J.f3,J.u3);P.ears[i].scale.set(.022,.034,.014)});
+  J.s.forEach((j,i)=>{const p=P.sides[i],z=i?-1:1;
+   const Cc=J.C.clone().addScaledVector(J.u2,.1),lz=J.L.clone().multiplyScalar(z);
+   /* trapezius: a sloped band from the neck to the top of the shoulder, half sunk into the chest */
+   const ta=J.N.clone().addScaledVector(J.u2,-.045).addScaledVector(J.f2,-.035).addScaledVector(lz,.045),tb=j.sh.clone().addScaledVector(J.u2,.018).addScaledVector(J.f2,-.022).addScaledVector(lz,-.035);
+   const td=tb.clone().sub(ta),tl=td.length();p.trap.position.copy(ta).lerp(tb,.5).addScaledVector(J.u2,-.008);orient(p.trap,td.normalize(),J.u2);p.trap.scale.set(tl*.6+.02,.038,.07);
+   /* upper chest to shoulder, so the shoulder never floats away from the body */
+   const ba=Cc.clone().addScaledVector(J.u2,.1).addScaledVector(lz,.12),bd=j.sh.clone().sub(ba),bl=bd.length();
+   p.brg.position.copy(ba).lerp(j.sh,.5);orient(p.brg,bd.normalize(),J.f2);p.brg.scale.set(bl*.55+.03,.105,.062);
+   /* shoulder blade: a flat plate lying on the back surface, sliding with the shoulder */
+   const rel=j.sh.clone().sub(Cc),su=rel.dot(J.u2)-.1,sl=Math.abs(rel.dot(J.L))-.075;
+   const dep=.12*Math.sqrt(Math.max(.08,1-(su/.17)**2-(sl/.2)**2));
+   const nrm=J.f2.clone().multiplyScalar(-dep/.0144).addScaledVector(J.u2,su/.0289).addScaledVector(lz,sl/.04).normalize();
+   p.scap.position.copy(Cc).addScaledVector(J.u2,su).addScaledVector(lz,sl).addScaledVector(J.f2,-dep+.004);
+   const tu=J.u2.clone().addScaledVector(nrm,-J.u2.dot(nrm)).normalize();orient(p.scap,tu,nrm);p.scap.scale.set(.072,.014,.052);
+   const ear=J.H.clone().addScaledVector(J.f3,-.005).add(J.L.clone().multiplyScalar(.103*z)),top=j.sh.clone().addScaledVector(J.u2,.055);
+   const ga=gap[i].geometry.attributes.position;ga.setXYZ(0,ear.x,ear.y,ear.z);ga.setXYZ(1,top.x,top.y,top.z);ga.needsUpdate=true;gap[i].geometry.computeBoundingSphere();
+   const ad=j.E.clone().sub(j.sh).normalize();p.sho.position.copy(j.sh).addScaledVector(ad,.018);p.sho.quaternion.setFromUnitVectors(UP,ad);p.sho.scale.set(1.04,1.22,1.04);place(p.slv,j.sh,j.sh.clone().lerp(j.E,.42));place(p.ua,j.sh,j.E);p.elb.position.copy(j.E);place(p.fa,j.E,j.W);p.wr.position.copy(j.W);
+   const fdir=j.W.clone().sub(j.E).normalize();
+   let hd=j.hd,hn=j.hn;
+   if(!hd){hd=fdir;hn=null}
+   if(!hn||Math.abs(hn.clone().normalize().dot(hd))>.95){hn=hd.clone().cross(ZA);if(hn.lengthSq()<1e-4)hn=V(1,0,0);hn.normalize()}
+   hn=hn.clone().addScaledVector(hd,-hn.dot(hd)).normalize();
+   const l=hd.clone().cross(hn);
+   p.hand.position.copy(j.W).addScaledVector(hd,.058).addScaledVector(hn,-.012);orient(p.hand,hd,hn);p.hand.scale.set(.07,.024,.045);
+   p.thumb.position.copy(j.W).addScaledVector(hd,.03).addScaledVector(l,(i?1:-1)*.042).addScaledVector(hn,-.01);
+   orient(p.thumb,hd.clone().addScaledVector(l,(i?1:-1)*.6).normalize(),hn);p.thumb.scale.set(.03,.014,.015);
+   p.hip.position.copy(j.hp);place(p.sts,j.hp,j.hp.clone().lerp(j.K,.45));place(p.th,j.hp,j.K);p.kn.position.copy(j.K);place(p.sh,j.K,j.A);
+   place(p.sock,j.A.clone().lerp(j.K,.12),j.A);
+   const q=new T.Quaternion().setFromUnitVectors(XA,j.fd);
+   p.shoe.position.copy(j.A).addScaledVector(j.fd,.06);p.shoe.quaternion.copy(q);p.shoe.scale.set(.25,.075,.1);
+   p.sole.position.copy(p.shoe.position).add(V(0,-.038,0).applyQuaternion(q));p.sole.quaternion.copy(q);p.sole.scale.set(.255,.016,.104);
+   let lo=9;for(const cx of[-.1275,.1275])for(const cy of[-.046,.0375])lo=Math.min(lo,p.shoe.position.y+V(cx,cy,0).applyQuaternion(q).y);
+   if(lo<.002&&!noFloor){p.shoe.position.y+=.002-lo;p.sole.position.y+=.002-lo}})};
+
+ /* motion paths */
+ const trails=new T.Group();S.add(trails);
+ const TM=new T.LineBasicMaterial({color:0xff7a5c,transparent:true,opacity:.85}),DM=new T.MeshBasicMaterial({color:0xffc2b0});
+ let dots=[];
+ const getP=(J,k)=>k.length===1?J[k]:J.s[+k[1]][k[0]==='W'?'W':k[0]==='A'?'A':k[0]==='K'?'K':'E'];
+ const buildTrails=e=>{trails.clear();dots=[];const N=72,keys=['H','C','P','W0','W1','A0','A1','K0','K1','E0','E1'],pts={};keys.forEach(k=>pts[k]=[]);
+  for(let i=0;i<=N;i++){const J=solve(at(e,e.T*i/N).s,e.sup,e.over);keys.forEach(k=>pts[k].push(getP(J,k).clone()))}
+  const ext=k=>{const b=new T.Box3().setFromPoints(pts[k]);return b.getSize(V(0,0,0)).length()};
+  const rank=keys.map(k=>[k,ext(k)]).filter(r=>r[1]>.06).sort((a,b)=>b[1]-a[1]);
+  const pickd=[];rank.forEach(r=>{if(pickd.length<2&&!pickd.some(p=>p[0][0]===r[0][0]&&p[0].length===2&&r[0].length===2))pickd.push(r)});
+  pickd.forEach(r=>{const g=new T.BufferGeometry().setFromPoints(pts[r[0]]);trails.add(new T.Line(g,TM));
+   const d=new T.Mesh(new T.SphereGeometry(.028,12,10),DM);trails.add(d);dots.push([r[0],d])})};
+ let showT=true;const trb=$('#trl');trb.setAttribute('aria-pressed','true');
+ trb.addEventListener('click',()=>{showT=!showT;trails.visible=showT;trb.setAttribute('aria-pressed',showT)});
+
+ /* camera views */
+ let tgt=V(0,.8,0),camOff=[1.1,.55,2.4];
+ const VIEWS={a:null,s:[0,.25,2.8],f:[2.8,.4,.01],t:[.01,3,.02]};
+ const setView=k=>{const o=k==='a'||!VIEWS[k]?camOff:VIEWS[k];const v=V(...o).normalize().multiplyScalar(3.1*Math.min(1.5,Math.max(1,1/cam.aspect)));cam.position.copy(tgt).add(v);ctl.target.copy(tgt);ctl.update()};
+ const vbs=[...document.querySelectorAll('.vw [data-v]')],markV=k=>vbs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===k));
+ vbs.forEach(b=>b.addEventListener('click',()=>{setView(b.dataset.v);markV(b.dataset.v)}));
+
+ let t=0,play=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),slow=false,lastL='',lastPh='';
+ const pb=$('#play');pb.textContent=play?'暂停':'播放';
+ pb.addEventListener('click',()=>{play=!play;pb.textContent=play?'暂停':'播放'});
+ const spb=$('#sp');spb.addEventListener('click',()=>{slow=!slow;spb.setAttribute('aria-pressed',slow)});
+
+ onPick=e=>{
+  S.remove(props);props=new T.Group();if(e.prop)PROPS[e.prop](props);S.add(props);
+  mat.visible=!!e.mat;mat.position.x=e.mat&&e.mat!==1?e.mat:.6;
+  const q=new T.Quaternion(),ps=V(0,0,0);noFloor=!!e.xf;
+  if(e.xf){q.setFromAxisAngle(V(0,0,1),e.xf[0]*RD).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),-Math.PI/2));ps.set(0,e.xf[1],0)}
+  [fig,trails].forEach(g=>{g.quaternion.copy(q);g.position.copy(ps)});
+  const c=V(0,0,0);e.K.forEach(k=>{const J=solve(k.s,e.sup,e.over);c.add(J.P).add(J.N)});c.divideScalar(e.K.length*2).applyQuaternion(q).add(ps);c.y=Math.max(c.y,.35);
+  tgt=c;camOff=e.cam||[1.1,.55,2.4];t=play?0:e.K[0].d+e.K[0].h+e.K[1%e.K.length].d;setView('a');markV('a');
+  buildTrails(e);trails.visible=showT;pose(solve(at(e,t).s,e.sup,e.over));lastPh='';updWarn();};
+
+ const resize=()=>{const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(resize);ro.observe(view);resize();
+ let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'60px'});io.observe(view);
+ let last=0;const phEl=$('#phase');
+ const loop=ts=>{const dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;
+  if(vis){if(play){t+=dt*(slow?.5:1);clock+=dt}
+   const r=at(cur,t),J=solve(r.s,cur.sup,cur.over);pose(J);
+   dots.forEach(d=>d[1].position.copy(getP(J,d[0])));
+   if(r.l!==lastL){lastL=r.l;$('#lbl').textContent=r.l}
+   const ph=(cur.ph?cur.ph.split('|')[r.k]||'':'')+' · 第 '+(Math.floor(t/cur.T)+1)+' 次';
+   if(ph!==lastPh){lastPh=ph;phEl.textContent=ph}
+   ctl.update();R.render(S,cam)}
+  requestAnimationFrame(loop)};
+ onPick(cur);requestAnimationFrame(loop);
+};
+
+let first={id:'pushup',f:null};try{const s=JSON.parse(localStorage.getItem('bw-ex')||'null');if(s&&s.id&&EXM[s.id])first=s}catch(e){}
+pick(first.id,first.f&&FAM.some(f=>f.id===first.f&&f.st.includes(first.id))?first.f:null);
+/* lazy-load the 3D library when the stage comes near the screen */
+const say=(t,retry)=>{const m=$('#msg');if(!m)return;m.className='vfb';m.innerHTML=`<div>${esc(t)}<br>动作要领和训练计划仍然可以照着练。${retry?'<br><button type="button" id="retry">重新加载</button>':''}</div>`;
+ const r=$('#retry');if(r)r.addEventListener('click',()=>location.reload())};
+const hasGL=()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=false;s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.body.appendChild(s)});
+let booted=false;
+const boot=()=>{if(booted)return;booted=true;
+ if(!hasGL()){say('这台设备或浏览器不支持 3D 画面。');return}
+ const CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+ const timer=setTimeout(()=>{if(!window.THREE)say('3D 画面加载太慢，可能是网络问题。',true)},15000);
+ loadJS(CDN+'build/three.min.js').then(()=>loadJS(CDN+'examples/js/controls/OrbitControls.js')).then(()=>{clearTimeout(timer);
+  try{start3d()}catch(err){say('3D 画面加载出错了。',true)}}).catch(()=>{clearTimeout(timer);say('3D 画面没有加载出来，可能是网络问题。',true)})};
+if('IntersectionObserver' in window){const bo=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){bo.disconnect();boot()}},{rootMargin:'400px'});bo.observe($('#view'))}else boot();
+}
+</script>
+</body>
+</html>
